@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #0b1f3f;
+  --color-navy-deep: #071530;
+  --color-ink: #10213d;
+  --color-blue: #2f7bff;
+  --color-blue-soft: #dbe8ff;
+  --color-sky: #bfdbff;
+  --color-paper: #f6f5f1;
+  --color-paper-2: #ecebe5;
+  --color-line: #d9d7cf;
+  --color-accent: #ff6b4a;
+  --color-muted: #55617a;
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-blue);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-blue;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  .btn,
+  .btn-primary,
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply bg-navy text-white hover:bg-blue;
+  }
+  .btn-outline {
+    @apply border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-white;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-navy underline decoration-blue/40 underline-offset-[6px] transition-colors hover:decoration-blue;
+  }
+  .paper-shadow {
+    box-shadow:
+      0 1px 2px rgba(11, 31, 63, 0.06),
+      0 12px 30px -12px rgba(11, 31, 63, 0.25);
+  }
+}
+
+/* Decorative marquee — pure CSS so it is cheap and pauses for reduced motion. */
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+.float-fast {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .float-slow,
+  .float-fast {
+    animation: none;
+  }
+}
+
+/* Lock scroll while the project dialog is open. */
+body[data-modal-open="true"] {
+  overflow: hidden;
 }

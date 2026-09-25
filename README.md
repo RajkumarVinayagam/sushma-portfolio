@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sushma — Creative Communication & Digital Content Designer
 
-## Getting Started
+A single-page creative portfolio for Sushma (BA.B.Ed English, Pondicherry University) aimed at
+small-business clients and internship opportunities. Built with Next.js, TypeScript, Tailwind CSS
+and Framer Motion, and ready to deploy on Vercel.
 
-First, run the development server:
+## 1. Project overview
+
+| Section | Component | Content source |
+| --- | --- | --- |
+| Navbar / mobile menu | `src/components/Navbar.tsx` | `src/data/site.ts` (navLinks) |
+| Hero + animated "design desk" | `src/components/Hero.tsx` | `src/data/site.ts` |
+| Personal brand intro | `src/components/Intro.tsx` | `src/data/site.ts` |
+| What I Can Create (services) | `src/components/Services.tsx` | `src/data/services.ts` |
+| For Small Businesses | `src/components/ForBusinesses.tsx` | `src/data/services.ts` (businessExamples) |
+| Selected Work + filters | `src/components/Portfolio.tsx`, `ProjectCard.tsx` | `src/data/projects.ts` |
+| Project case-study modal | `src/components/ProjectModal.tsx` | `src/data/projects.ts` |
+| CSS placeholder mockups | `src/components/Mockup.tsx` | — |
+| Skills | `src/components/Skills.tsx` | `src/data/skills.ts` |
+| How I Work | `src/components/Process.tsx` | `src/data/skills.ts` (processSteps) |
+| About | `src/components/About.tsx` | inline copy |
+| Resume | `src/components/Resume.tsx` | `src/data/site.ts` |
+| Contact CTA | `src/components/Contact.tsx` | `src/data/site.ts` |
+| Floating WhatsApp button | `src/components/WhatsAppButton.tsx` | `src/data/site.ts` |
+| SEO / OG image / sitemap | `src/app/layout.tsx`, `opengraph-image.tsx`, `sitemap.ts`, `robots.ts` | `src/data/site.ts` |
+
+All copy that is likely to change lives in `src/data/`, not in components.
+
+## 2. Installation
+
+Requires Node.js 20.9 or newer (tested on Node 24).
+
+```bash
+npm install
+```
+
+## 3. Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 4. Build & checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
+```
 
-## Learn More
+## 5. Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+None are required. The site is fully static.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 6. Deploying to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Option A — Vercel CLI**
 
-## Deploy on Vercel
+```bash
+npm i -g vercel
+vercel login
+vercel --prod
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Option B — Git integration**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this folder to a GitHub/GitLab/Bitbucket repository.
+2. In Vercel, click **Add New → Project**, import the repo and keep the detected settings
+   (framework: Next.js, build: `next build`).
+3. Deploy. Every push to the main branch redeploys automatically.
+
+After the first deploy, set `site.url` in `src/data/site.ts` to the final domain so canonical,
+OpenGraph and sitemap URLs are correct.
+
+## 7. Replacing portfolio placeholders with real work
+
+The project cards use CSS "mockup" compositions until real artwork is available.
+
+1. Export the artwork as JPG/PNG/WebP, about 1600 px wide, ideally 4:3.
+2. Put it in `public/work/` (e.g. `public/work/bakery-poster.jpg`).
+3. In `src/data/projects.ts`, add to that project:
+
+   ```ts
+   image: "/work/bakery-poster.jpg",
+   imageAlt: "Weekend offer poster for a neighbourhood bakery",
+   ```
+
+The image automatically replaces the mockup on the card and in the detail view (via `next/image`).
+
+## 8. Editing contact information
+
+Everything is in `src/data/site.ts`:
+
+- `whatsappNumber` — international format, digits only (e.g. `918072087740`).
+- `whatsappMessage` — the pre-filled WhatsApp message.
+- `email`, `phoneDisplay`, `location`.
+- `instagram` — add a full URL to show the Instagram button (hidden while empty).
+- `resumeUrl` — path to the PDF. Place the file at `public/resume/Sushma-Resume.pdf`.
+
+## 9. Adding a new project
+
+Append an object to the `projects` array in `src/data/projects.ts`:
+
+```ts
+{
+  slug: "cafe-launch",              // unique, URL-safe
+  title: "Cafe Launch Kit",
+  summary: "Menu + Instagram + offer poster",
+  categories: ["Print", "Social Media"], // Branding | Print | Social Media | Content | Digital
+  mockup: "menu",                   // poster | catalogue | social | menu | banner | editorial
+  palette: { bg: "#F4EFE6", ink: "#1E1B16", accent: "#B8451D" },
+  image: "/work/cafe-launch.jpg",   // optional — see section 7
+  objective: "...",
+  direction: "...",
+  deliverables: ["...", "..."],
+  process: ["...", "..."],
+  concept: "...",
+}
+```
+
+The card, category filter and case-study modal pick it up automatically.
+
+## Accessibility & motion
+
+- Semantic landmarks, heading hierarchy, focus states, skip link, keyboard-operable modal with
+  focus trap and Escape-to-close.
+- `MotionConfig reducedMotion="user"` plus CSS media queries honour `prefers-reduced-motion`;
+  hover-reveals fall back to always-visible content on touch devices.
