@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0b1f3f;
-  --color-navy-deep: #071530;
-  --color-ink: #10213d;
-  --color-blue: #2f7bff;
-  --color-blue-soft: #dbe8ff;
-  --color-sky: #bfdbff;
-  --color-paper: #f6f5f1;
-  --color-paper-2: #ecebe5;
-  --color-line: #d9d7cf;
-  --color-accent: #ff6b4a;
-  --color-muted: #55617a;
+  --color-navy: #062b63;
+  --color-navy-deep: #041c42;
+  --color-ink: #101318;
+  --color-blue: #3b9fef;
+  --color-blue-soft: #eaf4ff;
+  --color-sky: #9fd0fa;
+  --color-paper: #f7f8fa;
+  --color-paper-2: #eef1f5;
+  --color-line: #d9dfe8;
+  --color-accent: #3b9fef;
+  --color-muted: #5b6472;
 
   --font-display: var(--font-fraunces), "Georgia", serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
@@ -21,7 +21,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -34,57 +34,71 @@ body {
 }
 
 ::selection {
-  background: var(--color-blue);
+  background: var(--color-navy);
   color: #fff;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-blue);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14;
   }
-  .eyebrow {
-    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue;
+  /* Small uppercase editorial label */
+  .label,
+  .label-blue {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em];
   }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-8 bg-blue;
+  .label {
+    @apply text-muted;
+  }
+  .label-blue {
+    @apply text-blue;
   }
   .display {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 144, "SOFT" 30;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
+    font-variation-settings: "opsz" 144, "SOFT" 20;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
   }
   .btn,
   .btn-primary,
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors duration-300;
+  .btn-outline,
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300;
   }
   .btn-primary {
     @apply bg-navy text-white hover:bg-blue;
   }
   .btn-outline {
-    @apply border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-white;
+    @apply border border-navy/30 text-navy hover:border-navy hover:bg-navy hover:text-white;
   }
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 text-sm font-semibold text-navy underline decoration-blue/40 underline-offset-[6px] transition-colors hover:decoration-blue;
+  .btn-light {
+    @apply bg-white text-navy hover:bg-blue hover:text-white;
   }
-  .paper-shadow {
+  .link-underline {
+    @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100;
+  }
+  .sheet {
     box-shadow:
-      0 1px 2px rgba(11, 31, 63, 0.06),
-      0 12px 30px -12px rgba(11, 31, 63, 0.25);
+      0 0 0 1px rgba(6, 43, 99, 0.06),
+      0 10px 24px -14px rgba(6, 43, 99, 0.35);
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-navy);
   }
 }
 
-/* Decorative marquee — pure CSS so it is cheap and pauses for reduced motion. */
+/* Marquee — pure CSS, pauses for reduced motion. */
 .marquee-track {
-  animation: marquee 40s linear infinite;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
 }
 @keyframes marquee {
   from {
@@ -101,7 +115,7 @@ body {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 .float-slow {
@@ -122,7 +136,6 @@ body {
   }
 }
 
-/* Lock scroll while the project dialog is open. */
 body[data-modal-open="true"] {
   overflow: hidden;
 }

@@ -3,14 +3,14 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ForBusinesses from "@/components/ForBusinesses";
 import Hero from "@/components/Hero";
-import Intro from "@/components/Intro";
 import Navbar from "@/components/Navbar";
 import Portfolio from "@/components/Portfolio";
 import Process from "@/components/Process";
-import Resume from "@/components/Resume";
+import ScrollProgress from "@/components/ScrollProgress";
 import Services from "@/components/Services";
 import Skills from "@/components/Skills";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Words from "@/components/Words";
 import { site } from "@/data/site";
 
 const jsonLd = {
@@ -28,17 +28,17 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main id="main">
         <Hero />
-        <Intro />
+        <Words />
+        <Portfolio />
         <Services />
         <ForBusinesses />
-        <Portfolio />
-        <Skills />
         <Process />
+        <Skills />
         <About />
-        <Resume />
         <Contact />
       </main>
       <Footer />

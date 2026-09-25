@@ -1,101 +1,106 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { mailtoLink, site, whatsappLink } from "@/data/site";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 import MagneticButton from "./MagneticButton";
 
+const things = ["A pamphlet.", "A catalogue.", "A campaign.", "A new product.", "A better Instagram presence."];
+
 export default function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-navy py-28 text-white sm:py-40" aria-labelledby="contact-heading">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue/25 blur-3xl" />
-        <div className="absolute bottom-[-6rem] right-[-6rem] h-72 w-72 rounded-full bg-accent/25 blur-3xl" />
-      </div>
+    <section id="contact" className="bg-navy py-28 text-white sm:py-40" aria-labelledby="contact-heading">
+      <div className="container-x grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="label text-sky">
+            Start a project
+          </motion.p>
+          <motion.h2
+            id="contact-heading"
+            variants={fadeUp}
+            custom={1}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="display mt-6 text-[clamp(2.6rem,7vw,6.5rem)] font-medium"
+          >
+            Have something that needs to be <span className="italic text-sky">seen?</span>
+          </motion.h2>
 
-      <div className="container-x relative text-center">
-        <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="eyebrow justify-center text-sky before:bg-sky">
-          Let&apos;s work together
-        </motion.p>
-        <motion.h2
-          id="contact-heading"
-          variants={fadeUp}
-          custom={1}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="display mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,6.5vw,5.5rem)] font-medium"
-        >
-          Have something you want people to <span className="italic text-sky">notice?</span>
-        </motion.h2>
-        <motion.p
-          variants={fadeUp}
-          custom={2}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="mx-auto mt-6 max-w-2xl text-lg text-white/70"
-        >
-          Let&apos;s turn your idea, product or business into something people can see, understand and
-          remember.
-        </motion.p>
+          <ul className="mt-12 border-t border-white/15">
+            {things.map((t, i) => (
+              <motion.li
+                key={t}
+                variants={fadeUp}
+                custom={i + 2}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="display border-b border-white/15 py-3 text-[clamp(1.4rem,3vw,2.4rem)] text-white/85"
+              >
+                {t}
+              </motion.li>
+            ))}
+          </ul>
+          <motion.p variants={fadeUp} custom={7} initial="hidden" whileInView="visible" viewport={viewportOnce} className="display mt-8 text-2xl text-sky sm:text-3xl">
+            Let&apos;s make it happen.
+          </motion.p>
+        </div>
 
-        <motion.div
-          variants={fadeUp}
-          custom={3}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="mt-12 flex flex-wrap items-center justify-center gap-3"
-        >
-          <MagneticButton>
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn bg-white text-navy hover:bg-sky">
-              <MessageCircle size={16} aria-hidden /> WhatsApp Me
-            </a>
-          </MagneticButton>
-          <MagneticButton>
-            <a href={mailtoLink} className="btn border border-white/30 text-white hover:bg-white hover:text-navy">
-              <Mail size={16} aria-hidden /> Email Me
-            </a>
-          </MagneticButton>
-          {site.instagram && (
+        <motion.div variants={fadeUp} custom={3} initial="hidden" whileInView="visible" viewport={viewportOnce} className="flex flex-col justify-end gap-8 lg:col-span-5">
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <MagneticButton>
-              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="btn border border-white/30 text-white hover:bg-white hover:text-navy">
-                <InstagramIcon /> Instagram
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-light w-full">
+                <MessageCircle size={16} aria-hidden /> Start a project <ArrowUpRight size={14} aria-hidden />
               </a>
             </MagneticButton>
-          )}
-        </motion.div>
+            <MagneticButton>
+              <a href={mailtoLink} className="btn w-full border border-white/30 text-white hover:bg-white hover:text-navy">
+                <Mail size={16} aria-hidden /> Email me
+              </a>
+            </MagneticButton>
+          </div>
 
-        <motion.address
-          variants={fadeUp}
-          custom={4}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="mt-12 flex flex-col items-center gap-2 text-sm not-italic text-white/60 sm:flex-row sm:justify-center sm:gap-8"
-        >
-          <a href={`tel:+${site.whatsappNumber}`} className="hover:text-white">
-            {site.phoneDisplay}
-          </a>
-          <a href={mailtoLink} className="hover:text-white">
-            {site.email}
-          </a>
-          <span>{site.location}</span>
-        </motion.address>
+          <address className="not-italic">
+            <dl className="divide-y divide-white/15 border-y border-white/15 text-sm">
+              <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+                <dt className="text-white/50">WhatsApp</dt>
+                <dd>
+                  <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="link-underline">
+                    {site.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+                <dt className="text-white/50">Email</dt>
+                <dd>
+                  <a href={mailtoLink} className="link-underline break-all">
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+              {site.instagram && (
+                <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+                  <dt className="text-white/50">Instagram</dt>
+                  <dd>
+                    <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="link-underline">
+                      {site.instagram.replace(/^https?:\/\/(www\.)?/, "")}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+                <dt className="text-white/50">Based in</dt>
+                <dd>{site.location}</dd>
+              </div>
+            </dl>
+          </address>
+          <p className="text-xs text-white/50">
+            Usually replies within a day. Student rates for small businesses and creators.
+          </p>
+        </motion.div>
       </div>
     </section>
-  );
-}
-
-// lucide-react no longer ships brand icons, so this one is inline.
-function InstagramIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
   );
 }

@@ -1,44 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { businessExamples } from "@/data/services";
 import { whatsappLink } from "@/data/site";
 import { fadeUp, viewportOnce } from "@/lib/motion";
-import SectionHeading from "./SectionHeading";
-
-const toneClasses = {
-  warm: "bg-[#FFF3E8] text-[#3B1F0E]",
-  cool: "bg-blue-soft text-navy",
-  dark: "bg-navy text-white",
-};
+import Mockup from "./Mockup";
 
 export default function ForBusinesses() {
   return (
-    <section
-      id="for-businesses"
-      className="relative overflow-hidden bg-navy py-24 text-white sm:py-32"
-      aria-labelledby="business-heading"
-    >
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue/30 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
-      </div>
+    <section id="for-businesses" className="bg-navy py-24 text-white sm:py-36" aria-labelledby="business-heading">
+      <div className="container-x">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="lg:col-span-8">
+            <p className="label text-sky">For small businesses</p>
+            <h2 id="business-heading" className="display mt-5 text-[clamp(2.4rem,6vw,5.5rem)] font-medium">
+              Made for businesses that are <span className="italic text-sky">still becoming.</span>
+            </h2>
+          </motion.div>
+          <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="visible" viewport={viewportOnce} className="max-w-sm self-end text-base leading-relaxed text-white/70 lg:col-span-4">
+            Great visual communication shouldn&apos;t be limited to big brands. A shop, a cafe or a
+            home business deserves materials that look as good as what it sells.
+          </motion.p>
+        </div>
 
-      <div className="container-x relative">
-        <SectionHeading
-          tone="dark"
-          eyebrow="For small businesses"
-          title={
-            <span id="business-heading">
-              Your business doesn&apos;t need a huge agency to look{" "}
-              <span className="italic text-sky">professional.</span>
-            </span>
-          }
-          intro="I help small shops and growing businesses create simple, attractive and useful promotional materials — the kind you can print tomorrow or post tonight."
-        />
-
-        <div className="mt-16 grid gap-5 md:grid-cols-3">
+        <div className="mt-20 grid gap-y-14 border-t border-white/15 md:grid-cols-3 md:gap-x-10">
           {businessExamples.map((b, i) => (
             <motion.article
               key={b.business}
@@ -47,26 +33,27 @@ export default function ForBusinesses() {
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
-              whileHover={{ y: -6 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className={`relative flex min-h-[320px] flex-col justify-between rounded-2xl p-7 ${toneClasses[b.tone]} ${
-                b.tone === "dark" ? "border border-white/15" : ""
-              }`}
+              className="group pt-8"
             >
-              <div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.25em] opacity-60">
-                  Sample concept
+              <div className="flex items-center justify-between">
+                <span className="label text-sky">0{i + 1}</span>
+                <span className="border border-white/30 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/70">
+                  Concept project
                 </span>
-                <h3 className="display mt-3 text-3xl font-medium leading-none">{b.business}</h3>
-                <p className="mt-3 text-sm opacity-70">What I could create for them:</p>
               </div>
-              <ul className="mt-6 space-y-2.5">
-                {b.deliverables.map((d) => (
-                  <li key={d} className="flex items-center gap-3 text-sm font-medium">
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-current/10">
-                      <Check size={12} aria-hidden />
-                    </span>
-                    {d}
+              <div className="relative mt-6 aspect-[4/5] overflow-hidden">
+                <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                  <Mockup variant={b.preview} palette={b.palette} business={b.business} />
+                </div>
+              </div>
+              <h3 className="display mt-6 text-3xl font-medium uppercase tracking-tight">{b.business}</h3>
+              <p className="mt-1 text-sm text-white/60">{b.kind}</p>
+              <p className="label mt-6 text-white/50">Needs</p>
+              <ul className="mt-2 divide-y divide-white/15 border-y border-white/15">
+                {b.needs.map((n) => (
+                  <li key={n} className="flex items-center justify-between py-2.5 text-sm">
+                    {n}
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky" />
                   </li>
                 ))}
               </ul>
@@ -74,25 +61,13 @@ export default function ForBusinesses() {
           ))}
         </div>
 
-        <motion.div
-          variants={fadeUp}
-          custom={3}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between"
-        >
+        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mt-16 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-lg text-sm text-white/60">
-            These are concept examples, not client work — they show the kind of materials I can
-            put together for a business like yours.
+            Concept examples, not client work — they show the kind of set I can put together for a
+            business like yours.
           </p>
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn bg-white text-navy hover:bg-sky"
-          >
-            <MessageCircle size={16} aria-hidden /> Tell me about your shop
+          <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-light">
+            Tell me about your business <ArrowUpRight size={14} aria-hidden />
           </a>
         </motion.div>
       </div>

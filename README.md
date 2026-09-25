@@ -9,17 +9,17 @@ and Framer Motion, and ready to deploy on Vercel.
 | Section | Component | Content source |
 | --- | --- | --- |
 | Navbar / mobile menu | `src/components/Navbar.tsx` | `src/data/site.ts` (navLinks) |
-| Hero + animated "design desk" | `src/components/Hero.tsx` | `src/data/site.ts` |
-| Personal brand intro | `src/components/Intro.tsx` | `src/data/site.ts` |
-| What I Can Create (services) | `src/components/Services.tsx` | `src/data/services.ts` |
+| Hero + animated "design desk" + marquees | `src/components/Hero.tsx`, `Marquee.tsx` | `src/data/site.ts` |
+| "Words are where I started" | `src/components/Words.tsx` | inline copy |
+| What I Make (service rows + hover preview) | `src/components/Services.tsx` | `src/data/services.ts` |
 | For Small Businesses | `src/components/ForBusinesses.tsx` | `src/data/services.ts` (businessExamples) |
-| Selected Work + filters | `src/components/Portfolio.tsx`, `ProjectCard.tsx` | `src/data/projects.ts` |
+| Selected Work (editorial grid + filters) | `src/components/Portfolio.tsx`, `ProjectCard.tsx` | `src/data/projects.ts` |
 | Project case-study modal | `src/components/ProjectModal.tsx` | `src/data/projects.ts` |
 | CSS placeholder mockups | `src/components/Mockup.tsx` | — |
 | Skills | `src/components/Skills.tsx` | `src/data/skills.ts` |
-| How I Work | `src/components/Process.tsx` | `src/data/skills.ts` (processSteps) |
-| About | `src/components/About.tsx` | inline copy |
-| Resume | `src/components/Resume.tsx` | `src/data/site.ts` |
+| From idea to design (scroll-driven) | `src/components/Process.tsx` | `src/data/skills.ts` (processStages) |
+| About / profile + resume download | `src/components/About.tsx` | `src/data/site.ts` |
+| Scroll progress bar | `src/components/ScrollProgress.tsx` | — |
 | Contact CTA | `src/components/Contact.tsx` | `src/data/site.ts` |
 | Floating WhatsApp button | `src/components/WhatsAppButton.tsx` | `src/data/site.ts` |
 | SEO / OG image / sitemap | `src/app/layout.tsx`, `opengraph-image.tsx`, `sitemap.ts`, `robots.ts` | `src/data/site.ts` |
@@ -88,7 +88,8 @@ The project cards use CSS "mockup" compositions until real artwork is available.
    imageAlt: "Weekend offer poster for a neighbourhood bakery",
    ```
 
-The image automatically replaces the mockup on the card and in the detail view (via `next/image`).
+The image replaces the main mockup on the card and at the top of the case study. To replace the
+"Design" gallery too, add `images: [{ src: "/work/a.jpg", alt: "..." }, ...]`.
 
 ## 8. Editing contact information
 
@@ -110,14 +111,14 @@ Append an object to the `projects` array in `src/data/projects.ts`:
   title: "Cafe Launch Kit",
   summary: "Menu + Instagram + offer poster",
   categories: ["Print", "Social Media"], // Branding | Print | Social Media | Content | Digital
-  mockup: "menu",                   // poster | catalogue | social | menu | banner | editorial
-  palette: { bg: "#F4EFE6", ink: "#1E1B16", accent: "#B8451D" },
+  business: "Neighbourhood Cafe", // fictional name shown inside the mockup
+  mockup: "menu",                   // poster | catalogue | social | menu | banner | editorial | phone | card | web
+  gallery: ["phone", "card"],      // extra mockups for the case-study gallery
+  palette: { bg: "#F4EFE6", ink: "#1E1B16", accent: "#2F6B4F" },
   image: "/work/cafe-launch.jpg",   // optional — see section 7
-  objective: "...",
-  direction: "...",
+  brief: "...",
+  idea: "...",
   deliverables: ["...", "..."],
-  process: ["...", "..."],
-  concept: "...",
 }
 ```
 

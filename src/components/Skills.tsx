@@ -3,77 +3,82 @@
 import { motion } from "framer-motion";
 import { skillGroups, type Level } from "@/data/skills";
 import { fadeUp, viewportOnce } from "@/lib/motion";
-import SectionHeading from "./SectionHeading";
 
-const levelStyle: Record<Level, string> = {
-  "Comfortable with": "bg-navy text-white border-navy",
-  "Working knowledge": "bg-white text-navy border-navy/25",
-  Developing: "bg-transparent text-muted border-dashed border-navy/30",
+const dot: Record<Level, string> = {
+  Comfortable: "bg-navy",
+  "Working knowledge": "bg-blue",
+  Developing: "border border-navy/50 bg-transparent",
+};
+
+const tagVariants = {
+  hidden: { opacity: 0, scale: 0.6, y: 12 },
+  visible: (i: number) => ({
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { type: "spring" as const, stiffness: 260, damping: 18, delay: 0.05 * i },
+  }),
 };
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-white py-24 sm:py-32" aria-labelledby="skills-heading">
+    <section id="skills" className="py-24 sm:py-36" aria-labelledby="skills-heading">
       <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeading
-              eyebrow="Skills"
-              title={
-                <span id="skills-heading">
-                  What I <span className="italic text-blue">bring.</span>
-                </span>
-              }
-              intro="An honest map of where I am today — the labels say how far along each skill is."
-            />
-            <motion.ul
-              variants={fadeUp}
-              custom={2}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="lg:col-span-7">
+            <p className="label-blue">Skills</p>
+            <h2 id="skills-heading" className="display mt-5 text-[clamp(2.4rem,6vw,5.5rem)] font-medium text-navy">
+              What I work <span className="italic text-blue">with.</span>
+            </h2>
+          </motion.div>
+          <motion.ul variants={fadeUp} custom={1} initial="hidden" whileInView="visible" viewport={viewportOnce} className="flex flex-wrap gap-x-6 gap-y-2 lg:col-span-5 lg:justify-end" aria-label="Legend">
+            {(Object.keys(dot) as Level[]).map((l) => (
+              <li key={l} className="flex items-center gap-2 text-xs text-muted">
+                <span className={`h-2 w-2 rounded-full ${dot[l]}`} />
+                {l}
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        <div className="mt-16 grid border-t border-navy/15 md:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((g, gi) => (
+            <motion.div
+              key={g.title}
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
-              className="mt-8 space-y-2 text-xs"
-              aria-label="Legend"
+              className={`relative flex min-h-[320px] flex-col border-b border-navy/15 py-8 md:pr-8 ${
+                gi % 2 === 1 ? "md:border-l md:pl-8" : ""
+              } ${gi >= 2 ? "lg:border-l lg:pl-8" : ""} ${gi === 2 ? "lg:border-l" : ""}`}
             >
-              {(Object.keys(levelStyle) as Level[]).map((l) => (
-                <li key={l} className="flex items-center gap-3 text-muted">
-                  <span className={`inline-block h-4 w-8 rounded-full border ${levelStyle[l]}`} />
-                  {l}
-                </li>
-              ))}
-            </motion.ul>
-          </div>
-
-          <div className="lg:col-span-8">
-            <div className="divide-y divide-navy/10 border-y border-navy/10">
-              {skillGroups.map((g, gi) => (
-                <motion.div
-                  key={g.title}
-                  variants={fadeUp}
-                  custom={gi}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={viewportOnce}
-                  className="grid gap-4 py-7 sm:grid-cols-12"
-                >
-                  <h3 className="display text-2xl font-medium text-navy sm:col-span-3">{g.title}</h3>
-                  <ul className="flex flex-wrap gap-2 sm:col-span-9">
-                    {g.skills.map((s) => (
-                      <li
-                        key={s.name}
-                        className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-transform duration-300 hover:-translate-y-0.5 ${levelStyle[s.level]}`}
-                        title={s.level}
-                      >
-                        {s.name}
-                        <span className="sr-only"> — {s.level}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+              <span aria-hidden className="display absolute right-2 top-4 text-[6rem] leading-none text-navy/[0.045] lg:text-[7rem]">
+                0{gi + 1}
+              </span>
+              <h3 className="display relative text-3xl font-medium text-navy">{g.title}</h3>
+              <p className="label relative mt-1">{g.note}</p>
+              <ul className="relative mt-8 flex flex-wrap gap-2">
+                {g.skills.map((s, i) => (
+                  <motion.li
+                    key={s.name}
+                    variants={tagVariants}
+                    custom={i}
+                    whileHover={{ y: -3, rotate: i % 2 ? 1.5 : -1.5 }}
+                    className="flex items-center gap-2 border border-navy/20 bg-paper px-3 py-1.5 text-sm text-navy"
+                    title={s.level}
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-full ${dot[s.level]}`} />
+                    {s.name}
+                    <span className="sr-only"> — {s.level}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </div>
+        <p className="mt-6 text-xs text-muted">
+          Honest labels: nothing here is claimed as expert-level. Most of the design work is done in Canva.
+        </p>
       </div>
     </section>
   );

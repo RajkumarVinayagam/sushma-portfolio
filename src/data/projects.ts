@@ -10,179 +10,133 @@ export const categories: ("All" | Category)[] = [
 ];
 
 /** Visual style of the CSS mockup shown when no image is supplied. */
-export type MockupVariant = "poster" | "catalogue" | "social" | "menu" | "banner" | "editorial";
+export type MockupVariant =
+  | "poster"
+  | "catalogue"
+  | "social"
+  | "menu"
+  | "banner"
+  | "editorial"
+  | "phone"
+  | "card"
+  | "web";
+
+export type Palette = { bg: string; ink: string; accent: string };
 
 export type Project = {
   slug: string;
   title: string;
+  /** Fictional business the concept was designed for — always labelled as a concept. */
+  business: string;
   summary: string;
   categories: Category[];
+  /** Main mockup used on the work grid and at the top of the case study. */
   mockup: MockupVariant;
-  /** Palette for the CSS mockup. */
-  palette: { bg: string; ink: string; accent: string };
+  /** Additional mockups shown in the "Design" part of the case study. */
+  gallery: MockupVariant[];
+  palette: Palette;
   /**
    * Optional real artwork. Drop files in /public/work and set e.g. "/work/bakery-poster.jpg".
-   * When set, the image replaces the CSS mockup on the card and in the detail view.
+   * When set, the image replaces the main CSS mockup on the card and in the case study.
    */
   image?: string;
   imageAlt?: string;
-  objective: string;
-  direction: string;
+  /** Extra real images for the case-study gallery (replace the CSS gallery when present). */
+  images?: { src: string; alt: string }[];
+  brief: string;
+  idea: string;
   deliverables: string[];
-  process: string[];
-  concept: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "local-shop-campaign",
     title: "Local Shop Campaign",
-    summary: "Pamphlet + promotional poster + WhatsApp creative",
+    business: "Local Bakery",
+    summary: "Pamphlet · Poster · WhatsApp creative",
     categories: ["Print", "Social Media"],
     mockup: "poster",
-    palette: { bg: "#FFF3E8", ink: "#3B1F0E", accent: "#FF6B4A" },
-    objective:
-      "Create a small, coordinated promotional set for a fictional neighbourhood general store announcing a weekend offer.",
-    direction:
-      "Warm, friendly and unmistakably local. Big, readable prices, one bold accent colour and hand-drawn feel accents so the shop feels approachable rather than corporate.",
-    deliverables: [
-      "A5 pamphlet (front & back)",
-      "A3 promotional poster",
-      "WhatsApp status creative",
-      "Shop-front price tag set",
-    ],
-    process: [
-      "Listed what a passer-by needs to know in three seconds: what, how much, until when.",
-      "Sketched three poster layouts; chose the one with the strongest price hierarchy.",
-      "Built the pamphlet grid and reused the same type scale on the WhatsApp creative.",
-      "Checked legibility at pamphlet size and on a phone screen.",
-    ],
-    concept:
-      "One bold offer, repeated consistently across paper and phone — so the shop feels organised and the message is impossible to miss.",
+    gallery: ["card", "phone"],
+    palette: { bg: "#F3EDE3", ink: "#1E1B16", accent: "#B8451D" },
+    brief:
+      "A neighbourhood bakery wants to announce a weekend offer to people walking past — and to the customers already saved in its WhatsApp list.",
+    idea:
+      "One big, readable price. One warm colour. The same composition on paper and on the phone, so the shop looks organised and the message is impossible to miss.",
+    deliverables: ["A5 pamphlet (front & back)", "A3 window poster", "WhatsApp status creative", "Price-tag set"],
   },
   {
     slug: "product-catalogue",
     title: "Product Catalogue",
-    summary: "Multi-page catalogue concept",
+    business: "Studio 27",
+    summary: "12-page catalogue concept",
     categories: ["Print", "Branding"],
     mockup: "catalogue",
-    palette: { bg: "#F6F5F1", ink: "#0B1F3F", accent: "#2F7BFF" },
-    objective:
-      "Design a clean 12-page catalogue concept for a fictional home-goods maker that can be printed or shared as a PDF on WhatsApp.",
-    direction:
-      "Editorial and calm. Generous whitespace, a strict two-column grid, product codes and prices set in a compact type scale, and one section colour per product family.",
-    deliverables: [
-      "Cover & contents spread",
-      "Product grid spreads",
-      "Price list page",
-      "Contact & ordering page",
-    ],
-    process: [
-      "Grouped products into families and defined what each entry must show.",
-      "Built a master grid so pages could be added without redesigning.",
-      "Wrote short product descriptions with a consistent tone.",
-      "Exported a light PDF version sized for sharing on phones.",
-    ],
-    concept:
-      "A catalogue that looks like a small magazine — easy to browse, easy to update, and comfortable to send to customers.",
+    gallery: ["editorial", "card"],
+    palette: { bg: "#F7F8FA", ink: "#062B63", accent: "#3B9FEF" },
+    brief:
+      "A small home-goods maker needs a catalogue that can be printed for a stall and also sent as a light PDF on WhatsApp.",
+    idea:
+      "Treat it like a small magazine: a strict two-column grid, one colour per product family and short descriptions written in a single, consistent voice.",
+    deliverables: ["Cover & contents", "Product grid spreads", "Price list", "Ordering page"],
   },
   {
-    slug: "festival-campaign",
-    title: "Festival Campaign",
-    summary: "Social media + promotional banner",
-    categories: ["Social Media", "Print"],
-    mockup: "banner",
-    palette: { bg: "#0B1F3F", ink: "#FFFFFF", accent: "#FFC857" },
-    objective:
-      "Create a festive campaign kit for a fictional clothing store — bright, celebratory and consistent across the shop front and Instagram.",
-    direction:
-      "Deep navy with a gold accent and confetti motifs. Large display typography for the offer, with a compact system for dates and terms.",
-    deliverables: [
-      "Shop banner (6×3 ft)",
-      "Instagram post series (3)",
-      "Instagram story set",
-      "WhatsApp broadcast creative",
-    ],
-    process: [
-      "Defined the campaign message and the one visual motif to repeat everywhere.",
-      "Designed the banner first, then adapted the same composition to square and vertical formats.",
-      "Wrote captions with a clear call to action and store timing.",
-      "Prepared print-ready and web-ready exports.",
-    ],
-    concept:
-      "A single celebratory motif carried from the street to the feed, so the store feels like one brand wherever it is seen.",
-  },
-  {
-    slug: "restaurant-promotion",
-    title: "Restaurant Promotion",
-    summary: "Menu + Instagram + offer poster",
-    categories: ["Print", "Social Media", "Content"],
-    mockup: "menu",
-    palette: { bg: "#F4EFE6", ink: "#1E1B16", accent: "#B8451D" },
-    objective:
-      "Design a menu and launch promotion set for a fictional family restaurant introducing a new lunch combo.",
-    direction:
-      "Warm neutrals, classic serif headings and a clearly structured menu that is readable at a glance. The promotion borrows the same type but turns up the colour.",
-    deliverables: ["Two-page menu", "Table-top offer card", "Instagram post & story", "Offer poster"],
-    process: [
-      "Organised the menu into sections and simplified item names and descriptions.",
-      "Set a clear price column so nothing needs to be searched for.",
-      "Designed the combo offer as a reusable visual block.",
-      "Wrote short, appetising copy for the social creatives.",
-    ],
-    concept:
-      "A menu that is quietly elegant and a promotion that is loud where it needs to be — both clearly from the same kitchen.",
-  },
-  {
-    slug: "fashion-social-kit",
-    title: "Fashion Social Kit",
-    summary: "Instagram post + story + product promotion",
+    slug: "social-campaign",
+    title: "Social Campaign",
+    business: "Urban Boutique",
+    summary: "Instagram post · Story · Product promotion",
     categories: ["Social Media", "Branding"],
     mockup: "social",
-    palette: { bg: "#E9EEF9", ink: "#0B1F3F", accent: "#2F7BFF" },
-    objective:
-      "Build a reusable Instagram template kit for a fictional small boutique so every post feels consistent without a designer on call.",
-    direction:
-      "Minimal, airy layouts with a fixed logo position, one accent colour and clear space for product photography. Designed to be edited in Canva.",
-    deliverables: [
-      "Feed post templates (4)",
-      "Story templates (3)",
-      "New-arrival announcement",
-      "Caption starter pack",
-    ],
-    process: [
-      "Studied how small boutiques post and what makes feeds look messy.",
-      "Fixed a grid, type scale and colour rule that any post must follow.",
-      "Built editable templates with placeholder photo frames.",
-      "Wrote caption formulas for launches, offers and restocks.",
-    ],
-    concept:
-      "A kit, not a one-off — so the shop can keep posting on-brand long after the project ends.",
+    gallery: ["phone", "banner"],
+    palette: { bg: "#EAF4FF", ink: "#062B63", accent: "#3B9FEF" },
+    brief:
+      "A boutique posts every week but the feed looks messy. It needs a kit it can keep using without a designer on call.",
+    idea:
+      "A fixed logo position, one accent colour and generous space for product photos. Templates built to be edited in Canva, with caption formulas for launches, offers and restocks.",
+    deliverables: ["Feed templates (4)", "Story templates (3)", "New-arrival announcement", "Caption starter pack"],
+  },
+  {
+    slug: "festival-promotion",
+    title: "Festival Promotion",
+    business: "Urban Boutique",
+    summary: "Poster · Shop banner · Social creatives",
+    categories: ["Social Media", "Print"],
+    mockup: "banner",
+    gallery: ["poster", "phone"],
+    palette: { bg: "#062B63", ink: "#FFFFFF", accent: "#F2C14E" },
+    brief:
+      "A festival sale that needs to feel celebratory on the street and in the feed — and clearly from the same shop.",
+    idea:
+      "Deep navy, one gold accent and a single confetti motif repeated everywhere. The banner is designed first, then adapted to square and vertical formats.",
+    deliverables: ["Shop banner (6×3 ft)", "Offer poster", "Instagram post series", "WhatsApp broadcast creative"],
+  },
+  {
+    slug: "cafe-launch",
+    title: "Cafe Launch",
+    business: "Neighbourhood Cafe",
+    summary: "Menu · Offer poster · Social launch",
+    categories: ["Print", "Social Media", "Content"],
+    mockup: "menu",
+    gallery: ["phone", "card"],
+    palette: { bg: "#F4EFE6", ink: "#1E1B16", accent: "#2F6B4F" },
+    brief:
+      "A new cafe is opening and needs a menu people can read at a glance, plus a small launch set for the first two weeks.",
+    idea:
+      "Quietly elegant menu, louder promotion. Classic serif headings, a clear price column, and a combo offer designed as one reusable block.",
+    deliverables: ["Two-page menu", "Table-top offer card", "Launch poster", "Instagram post & story"],
   },
   {
     slug: "creative-editorial",
     title: "Creative Editorial",
-    summary: "Typography + content design",
+    business: "Personal project",
+    summary: "Typography · Content design · Landing page",
     categories: ["Content", "Digital"],
     mockup: "editorial",
-    palette: { bg: "#FFFFFF", ink: "#0B1F3F", accent: "#FF6B4A" },
-    objective:
-      "Write and design a short editorial piece that explores how words and layout work together — a personal project in content design.",
-    direction:
-      "Type-led. Large serif headlines, a measured body column, pull quotes and deliberate white space. No imagery, just rhythm.",
-    deliverables: [
-      "1,200-word article",
-      "Designed editorial layout",
-      "Pull-quote social series",
-      "Simple landing page version",
-    ],
-    process: [
-      "Drafted and edited the article for clarity and pace.",
-      "Mapped the reading rhythm — where the eye should rest.",
-      "Set the layout with a strict baseline grid.",
-      "Adapted the piece into a simple single-page web layout.",
-    ],
-    concept:
-      "Proof that content and design are the same job: the writing decides the layout, and the layout makes the writing land.",
+    gallery: ["web", "social"],
+    palette: { bg: "#FFFFFF", ink: "#101318", accent: "#3B9FEF" },
+    brief:
+      "A short written piece about how words and layout depend on each other — designed, not just typed.",
+    idea:
+      "Type-led. Large serif headlines, a measured reading column, pull quotes and deliberate white space. Then the same piece adapted to a one-page website.",
+    deliverables: ["1,200-word article", "Editorial layout", "Pull-quote social series", "One-page web version"],
   },
 ];

@@ -1,29 +1,26 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { site, whatsappLink } from "@/data/site";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { forwardRef, useRef } from "react";
+import { marqueeItems, site, whatsappLink } from "@/data/site";
 import { easeOut } from "@/lib/motion";
 import MagneticButton from "./MagneticButton";
+import Marquee from "./Marquee";
 
-const words = ["WORDS", "IDEAS", "DESIGN", "IMPACT"];
+const labels = [
+  { text: "Content", cls: "left-[2%] top-[4%]" },
+  { text: "Design", cls: "right-[4%] top-[12%]" },
+  { text: "Social", cls: "left-[6%] bottom-[10%]" },
+  { text: "Digital", cls: "right-[2%] bottom-[24%]" },
+];
 
 export default function Hero() {
   const reduce = useReducedMotion();
-  const [wordIndex, setWordIndex] = useState(0);
-
-  useEffect(() => {
-    if (reduce) return;
-    const id = setInterval(() => setWordIndex((i) => (i + 1) % words.length), 2200);
-    return () => clearInterval(id);
-  }, [reduce]);
-
-  // Cursor parallax for the "design desk".
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 60, damping: 20 });
-  const sy = useSpring(my, { stiffness: 60, damping: 20 });
+  const sx = useSpring(mx, { stiffness: 50, damping: 20 });
+  const sy = useSpring(my, { stiffness: 50, damping: 20 });
   const deskRef = useRef<HTMLDivElement>(null);
 
   const onMove = (e: React.PointerEvent) => {
@@ -38,156 +35,79 @@ export default function Hero() {
     my.set(0);
   };
 
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 28 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, ease: easeOut, delay },
+  });
+
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden pt-28 sm:pt-36 lg:min-h-screen lg:pt-40"
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-    >
-      {/* soft background field */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-40 top-10 h-[32rem] w-[32rem] rounded-full bg-blue-soft/70 blur-3xl" />
-        <div className="absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-accent/10 blur-3xl" />
-        <div
-          className="absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(11,31,63,0.14) 1px, transparent 1px)",
-            backgroundSize: "26px 26px",
-            maskImage: "radial-gradient(ellipse at 70% 40%, black 20%, transparent 70%)",
-          }}
-        />
-      </div>
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36 lg:pt-44" onPointerMove={onMove} onPointerLeave={reset}>
+      {/* fine dot grid, no gradients */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.5]"
+        style={{
+          backgroundImage: "radial-gradient(rgba(6,43,99,0.16) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+          maskImage: "radial-gradient(ellipse at 75% 35%, black 10%, transparent 65%)",
+        }}
+      />
 
-      <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-        {/* Copy */}
-        <div className="lg:col-span-7">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: easeOut }}
-            className="eyebrow"
+      <div className="container-x">
+        <motion.p {...rise(0)} className="label-blue flex items-center gap-3">
+          <span className="h-px w-8 bg-blue" />
+          {site.location} · Open to projects &amp; internships
+        </motion.p>
+
+        {/* Oversized name spans the full width; everything else sits beneath it. */}
+        <h1 className="display text-navy">
+          <motion.span
+            {...rise(0.05)}
+            className="block text-[clamp(4.6rem,15.5vw,15rem)] font-semibold leading-[0.82] tracking-[-0.05em]"
           >
-            {site.location} · Available for projects & internships
-          </motion.p>
-
-          <h1 className="display mt-6 text-navy">
-            <motion.span
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: easeOut, delay: 0.05 }}
-              className="block text-[clamp(4.2rem,14vw,11rem)] font-semibold leading-[0.85] tracking-[-0.04em]"
-            >
-              SUSHMA
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: easeOut, delay: 0.2 }}
-              className="mt-5 block text-[clamp(1.5rem,3.4vw,2.6rem)] font-normal leading-[1.1] text-ink/85"
-            >
-              Creative Communication
-              <br />
-              <span className="italic">&amp;</span> Digital Content Designer
-            </motion.span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.35 }}
-            className="mt-8 max-w-xl text-lg leading-relaxed text-ink sm:text-xl"
+            SUSHMA
+          </motion.span>
+          <motion.span
+            {...rise(0.18)}
+            className="mt-6 block text-[clamp(1.5rem,3.2vw,2.5rem)] font-normal leading-[1.08] text-ink/85"
           >
-            “{site.tagline}”
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.45 }}
-            className="mt-4 max-w-lg text-base text-muted"
-          >
-            {site.description}
-          </motion.p>
+            Creative Communication
+            <br />
+            <span className="italic text-blue">&amp;</span> Digital Content Designer
+          </motion.span>
+        </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.55 }}
-            className="mt-10 flex flex-wrap items-center gap-3"
-          >
-            <MagneticButton>
-              <a href="#work" className="btn-primary">
-                View My Work <ArrowDown size={16} />
-              </a>
-            </MagneticButton>
-            <MagneticButton>
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-outline">
-                Work With Me <ArrowUpRight size={16} />
-              </a>
-            </MagneticButton>
-            <a href={site.resumeUrl} download className="btn-ghost ml-1">
-              <Download size={15} /> Download Resume
-            </a>
-          </motion.div>
+        <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-7">
+            <motion.p {...rise(0.3)} className="display max-w-2xl text-[clamp(1.25rem,2.2vw,1.75rem)] leading-snug text-ink">
+              “{site.tagline}”
+            </motion.p>
 
-          {/* WORDS → IDEAS → DESIGN → IMPACT */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="mt-14 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted"
-            aria-live="polite"
-          >
-            <span>From</span>
-            <span className="inline-grid h-6 w-[8.5ch] overflow-hidden" aria-label={words.join(" to ")}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={words[wordIndex]}
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.45, ease: easeOut }}
-                  className="col-start-1 row-start-1 text-sm leading-6 tracking-[0.24em] text-blue"
-                >
-                  {words[wordIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <span>to something people notice.</span>
-          </motion.div>
-        </div>
+            <motion.div {...rise(0.42)} className="mt-10 flex flex-wrap items-center gap-3">
+              <MagneticButton>
+                <a href="#work" className="btn-primary">
+                  Explore work <ArrowDown size={14} aria-hidden />
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                  Work with me <ArrowUpRight size={14} aria-hidden />
+                </a>
+              </MagneticButton>
+            </motion.div>
+          </div>
 
-        {/* Design desk */}
-        <div className="lg:col-span-5">
-          <DesignDesk ref={deskRef} sx={sx} sy={sy} />
+          <div className="lg:col-span-5 lg:-mt-32">
+            <DesignDesk ref={deskRef} sx={sx} sy={sy} />
+          </div>
         </div>
       </div>
 
-      {/* Marquee */}
-      <div className="mt-20 border-y border-navy/10 py-4 sm:mt-28" aria-hidden="true">
-        <div className="flex w-max gap-12 whitespace-nowrap marquee-track">
-          {Array.from({ length: 2 }).map((_, k) => (
-            <div key={k} className="flex gap-12 text-sm font-medium uppercase tracking-[0.2em] text-navy/60">
-              {[
-                "Pamphlets",
-                "Catalogues",
-                "Instagram creatives",
-                "Menus",
-                "Shop banners",
-                "Captions",
-                "Presentations",
-                "Landing pages",
-                "Visiting cards",
-                "WhatsApp creatives",
-              ].map((t) => (
-                <span key={t} className="flex items-center gap-12">
-                  {t} <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+      {/* Marquee system: two rows, opposite directions, one outlined */}
+      <div className="mt-20 border-y border-navy/10 py-3 text-navy sm:mt-28">
+        <Marquee items={marqueeItems} duration={55} />
+        <Marquee items={[...marqueeItems].reverse()} reverse outline duration={70} className="mt-1" />
       </div>
     </section>
   );
@@ -195,24 +115,20 @@ export default function Hero() {
 
 /* ------------------------------------------------------------------ */
 
-import { forwardRef } from "react";
-import type { MotionValue } from "framer-motion";
-
 type DeskProps = { sx: MotionValue<number>; sy: MotionValue<number> };
 
 const DesignDesk = forwardRef<HTMLDivElement, DeskProps>(function DesignDesk({ sx, sy }, ref) {
-  // Each layer moves a different amount for depth.
   const x1 = useTransform(sx, (v) => v * -14);
   const y1 = useTransform(sy, (v) => v * -10);
   const x2 = useTransform(sx, (v) => v * 18);
   const y2 = useTransform(sy, (v) => v * 14);
-  const x3 = useTransform(sx, (v) => v * -26);
-  const y3 = useTransform(sy, (v) => v * 20);
-  const x4 = useTransform(sx, (v) => v * 10);
-  const y4 = useTransform(sy, (v) => v * -22);
+  const x3 = useTransform(sx, (v) => v * -24);
+  const y3 = useTransform(sy, (v) => v * 18);
+  const x4 = useTransform(sx, (v) => v * 8);
+  const y4 = useTransform(sy, (v) => v * -20);
 
   const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 40, rotate: 0 },
+    initial: { opacity: 0, y: 40 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 1, ease: easeOut, delay },
   });
@@ -220,96 +136,99 @@ const DesignDesk = forwardRef<HTMLDivElement, DeskProps>(function DesignDesk({ s
   return (
     <div
       ref={ref}
-      className="relative mx-auto aspect-[4/5] w-full max-w-[420px] lg:max-w-none"
+      className="relative mx-auto aspect-[4/5] w-full max-w-[440px] lg:aspect-[5/4] lg:max-w-none"
       role="img"
-      aria-label="Illustration: a designer's desk with a poster, an Instagram post, a product catalogue and a visiting card floating above it."
+      aria-label="Illustration: a poster, an Instagram post, a catalogue spread and a visiting card floating over a designer's desk, with the labels Content, Design, Social and Digital."
     >
-      {/* Desk surface */}
+      {/* Desk: flat navy block with a hairline grid */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
+        initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, ease: easeOut }}
-        className="absolute inset-x-[6%] bottom-[4%] top-[10%] rounded-[28px] bg-navy"
+        className="absolute inset-x-[8%] bottom-[6%] top-[12%] bg-navy"
       >
-        <div className="absolute inset-0 rounded-[28px] bg-[radial-gradient(circle_at_30%_20%,rgba(47,123,255,0.45),transparent_55%)]" />
-        <div className="absolute bottom-6 left-6 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/50">
-          Design desk
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <div className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-[10px] lg:block font-semibold uppercase tracking-[0.3em] text-white/50">
+          Design desk · 2026
         </div>
-        <div className="absolute right-6 top-6 h-2.5 w-2.5 rounded-full bg-accent" />
       </motion.div>
 
+      {/* Floating labels */}
+      {labels.map((l, i) => (
+        <motion.span
+          key={l.text}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.9 + i * 0.1, duration: 0.6, ease: easeOut }}
+          className={`absolute z-20 border border-navy bg-paper px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-navy ${l.cls} ${
+            i % 2 ? "float-fast" : "float-slow"
+          }`}
+        >
+          {l.text}
+        </motion.span>
+      ))}
+
       {/* Poster */}
-      <motion.div
-        {...enter(0.25)}
-        style={{ x: x1, y: y1 }}
-        className="absolute left-[10%] top-[6%] w-[46%] float-slow"
-      >
-        <div className="paper-shadow aspect-[3/4] -rotate-6 bg-white p-4">
-          <div className="text-[9px] font-bold uppercase tracking-[0.25em] text-accent">Poster</div>
+      <motion.div {...enter(0.25)} style={{ x: x1, y: y1 }} className="absolute left-[12%] top-[6%] w-[44%] float-slow">
+        <div className="sheet aspect-[3/4] -rotate-6 bg-white p-4">
+          <div className="text-[8px] font-bold uppercase tracking-[0.28em] text-blue">Local Bakery</div>
           <div className="display mt-3 text-[clamp(1.4rem,3vw,2rem)] leading-[0.9] text-navy">
-            Big
+            Weekend
             <br />
-            Sale
+            Offer
           </div>
           <div className="mt-4 space-y-1.5">
             <div className="h-1.5 w-full rounded-full bg-navy/15" />
             <div className="h-1.5 w-4/5 rounded-full bg-navy/15" />
             <div className="h-1.5 w-3/5 rounded-full bg-navy/15" />
           </div>
-          <div className="mt-4 inline-block rounded-full bg-navy px-2.5 py-1 text-[9px] font-bold text-white">
-            This weekend
-          </div>
+          <div className="mt-4 inline-block bg-navy px-2.5 py-1 text-[9px] font-bold text-white">Sat – Sun</div>
         </div>
       </motion.div>
 
       {/* Instagram post */}
-      <motion.div
-        {...enter(0.4)}
-        style={{ x: x2, y: y2 }}
-        className="absolute right-[6%] top-[18%] w-[42%] float-fast"
-      >
-        <div className="paper-shadow aspect-square rotate-3 rounded-lg bg-white p-3">
+      <motion.div {...enter(0.4)} style={{ x: x2, y: y2 }} className="absolute right-[8%] top-[20%] w-[42%] float-fast">
+        <div className="sheet aspect-square rotate-3 bg-white p-3">
           <div className="flex items-center gap-2">
             <div className="h-4 w-4 rounded-full bg-blue" />
-            <div className="h-1.5 w-1/2 rounded-full bg-navy/15" />
+            <div className="text-[7px] font-bold uppercase tracking-[0.2em] text-navy">Urban Boutique</div>
           </div>
-          <div className="mt-3 aspect-[4/3] rounded-md bg-blue-soft" />
-          <div className="mt-3 h-1.5 w-3/4 rounded-full bg-navy/20" />
+          <div className="mt-3 aspect-[4/3] bg-blue-soft" />
+          <div className="display mt-2 text-sm leading-none text-navy">New arrivals</div>
           <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-navy/15" />
         </div>
       </motion.div>
 
       {/* Catalogue */}
-      <motion.div
-        {...enter(0.55)}
-        style={{ x: x3, y: y3 }}
-        className="absolute bottom-[14%] left-[14%] w-[50%] float-slow"
-      >
-        <div className="paper-shadow grid aspect-[4/3] rotate-2 grid-cols-2 bg-paper">
+      <motion.div {...enter(0.55)} style={{ x: x3, y: y3 }} className="absolute bottom-[16%] left-[16%] w-[50%] float-slow">
+        <div className="sheet grid aspect-[4/3] rotate-2 grid-cols-2 bg-paper">
           <div className="border-r border-navy/10 p-3">
-            <div className="text-[8px] font-bold uppercase tracking-[0.25em] text-blue">Catalogue</div>
+            <div className="text-[7px] font-bold uppercase tracking-[0.25em] text-blue">Studio 27</div>
             <div className="mt-2 grid grid-cols-2 gap-1.5">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="aspect-square rounded-sm bg-navy/10" />
+                <div key={i} className="aspect-square bg-navy/10" />
               ))}
             </div>
           </div>
           <div className="p-3">
-            <div className="aspect-[4/5] rounded-sm bg-accent/25" />
+            <div className="aspect-[4/5] bg-sky/50" />
             <div className="mt-2 h-1 w-3/4 rounded-full bg-navy/20" />
           </div>
         </div>
       </motion.div>
 
       {/* Visiting card */}
-      <motion.div
-        {...enter(0.7)}
-        style={{ x: x4, y: y4 }}
-        className="absolute bottom-[8%] right-[8%] w-[38%] float-fast"
-      >
-        <div className="paper-shadow aspect-[7/4] -rotate-6 rounded-md bg-accent p-3 text-white">
-          <div className="display text-base leading-none">Sushma</div>
-          <div className="mt-1 text-[8px] uppercase tracking-[0.2em] opacity-80">Content · Design</div>
+      <motion.div {...enter(0.7)} style={{ x: x4, y: y4 }} className="absolute bottom-[10%] right-[10%] w-[36%] float-fast">
+        <div className="sheet relative aspect-[7/4] -rotate-6 bg-blue p-3 text-white">
+          <div className="display text-base leading-none">Neighbourhood Cafe</div>
+          <div className="mt-1 text-[7px] uppercase tracking-[0.2em] opacity-80">Est. 2026</div>
           <div className="absolute bottom-3 right-3 h-3 w-3 rounded-full border border-white/70" />
         </div>
       </motion.div>

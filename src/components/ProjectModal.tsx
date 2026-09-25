@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { X, MessageCircle } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import type { Project } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 import { whatsappLink } from "@/data/site";
 import { easeOut } from "@/lib/motion";
 import Mockup from "./Mockup";
@@ -18,7 +18,6 @@ export default function ProjectModal({ project, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Escape to close, lock body scroll, move focus in, restore focus on close.
   useEffect(() => {
     if (!project) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -28,7 +27,6 @@ export default function ProjectModal({ project, onClose }: Props) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && panelRef.current) {
-        // Minimal focus trap.
         const focusables = panelRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
@@ -52,6 +50,8 @@ export default function ProjectModal({ project, onClose }: Props) {
     };
   }, [project, onClose]);
 
+  const number = project ? String(projects.indexOf(project) + 1).padStart(2, "0") : "";
+
   return (
     <AnimatePresence>
       {project && (
@@ -62,118 +62,112 @@ export default function ProjectModal({ project, onClose }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
         >
-          <button
-            type="button"
-            aria-label="Close project"
-            onClick={onClose}
-            className="absolute inset-0 bg-navy/70 backdrop-blur-sm"
-          />
+          <button type="button" aria-label="Close case study" onClick={onClose} className="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm" />
+
           <motion.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-title"
-            initial={{ y: 40, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 24, opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.45, ease: easeOut }}
-            className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-3xl bg-paper sm:rounded-3xl"
+            initial={{ y: 48, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 32, opacity: 0 }}
+            transition={{ duration: 0.5, ease: easeOut }}
+            className="relative flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden bg-paper sm:max-h-[90dvh]"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white text-navy shadow transition-colors hover:bg-navy hover:text-white"
+              className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center bg-navy text-white transition-colors hover:bg-blue"
             >
               <X size={20} />
             </button>
 
-            <div className="grid overflow-y-auto md:grid-cols-12">
-              {/* Visual */}
-              <div className="md:sticky md:top-0 md:col-span-5 md:h-full [container-type:inline-size]">
-                <div className="relative aspect-[4/3] md:aspect-auto md:h-full md:min-h-[520px]">
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt ?? project.title}
-                      fill
-                      sizes="(min-width: 768px) 40vw, 100vw"
-                      className="object-cover"
-                      priority
-                    />
-                  ) : (
-                    <div className="group absolute inset-0">
-                      <Mockup variant={project.mockup} palette={project.palette} />
-                    </div>
-                  )}
+            <div className="overflow-y-auto">
+              {/* Header */}
+              <header className="container-x !max-w-none border-b border-navy/10 pb-8 pt-8 sm:pt-10">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="label-blue">Project {number}</span>
+                  <span className="h-px w-8 bg-navy/20" />
+                  <span className="label">{project.categories.join(" · ")}</span>
+                  <span className="border border-navy/30 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-navy">
+                    Concept project
+                  </span>
+                </div>
+                <h2 id="project-title" className="display mt-5 max-w-3xl text-[clamp(2.4rem,6vw,5rem)] font-medium text-navy">
+                  {project.title}
+                </h2>
+                <p className="mt-3 text-muted">
+                  For {project.business} — {project.summary}
+                </p>
+              </header>
+
+              {/* Main visual */}
+              <div className="group relative aspect-[16/10] w-full sm:aspect-[21/9]">
+                {project.image ? (
+                  <Image src={project.image} alt={project.imageAlt ?? project.title} fill sizes="100vw" className="object-cover" priority />
+                ) : (
+                  <Mockup variant={project.mockup} palette={project.palette} business={project.business} />
+                )}
+              </div>
+
+              {/* Brief / Idea */}
+              <div className="container-x !max-w-none grid gap-10 py-10 md:grid-cols-12 sm:py-14">
+                <div className="md:col-span-5">
+                  <p className="label-blue">The brief</p>
+                  <p className="mt-4 text-lg leading-relaxed text-ink/85">{project.brief}</p>
+                </div>
+                <div className="md:col-span-7">
+                  <p className="label-blue">The idea</p>
+                  <p className="display mt-4 text-[clamp(1.4rem,2.6vw,2.1rem)] leading-snug text-navy">{project.idea}</p>
                 </div>
               </div>
 
-              {/* Case study */}
-              <div className="p-6 sm:p-10 md:col-span-7">
-                <ul className="flex flex-wrap gap-1.5" aria-label="Categories">
-                  {project.categories.map((c) => (
-                    <li key={c} className="rounded-full bg-navy/8 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-navy">
-                      {c}
-                    </li>
-                  ))}
-                  <li className="rounded-full border border-accent/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
-                    Concept project
-                  </li>
-                </ul>
-                <h2 id="project-title" className="display mt-5 text-4xl font-medium text-navy sm:text-5xl">
-                  {project.title}
-                </h2>
-                <p className="mt-2 text-muted">{project.summary}</p>
-
-                <dl className="mt-10 space-y-8">
-                  <Block label="Objective">{project.objective}</Block>
-                  <Block label="Creative direction">{project.direction}</Block>
-                  <Block label="Deliverables">
-                    <ul className="grid gap-2 sm:grid-cols-2">
-                      {project.deliverables.map((d) => (
-                        <li key={d} className="flex items-center gap-2 rounded-lg border border-navy/10 bg-white px-3 py-2 text-sm font-medium text-navy">
-                          <span className="h-1.5 w-1.5 rounded-full bg-blue" />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </Block>
-                  <Block label="Design process">
-                    <ol className="space-y-3">
-                      {project.process.map((step, i) => (
-                        <li key={step} className="flex gap-4 text-sm leading-relaxed">
-                          <span className="display shrink-0 text-lg text-blue">0{i + 1}</span>
-                          <span>{step}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </Block>
-                  <Block label="Final concept">
-                    <p className="display text-xl leading-snug text-navy sm:text-2xl">{project.concept}</p>
-                  </Block>
-                </dl>
-
-                <div className="mt-10 border-t border-navy/10 pt-6">
-                  <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                    <MessageCircle size={16} aria-hidden /> Want something like this?
-                  </a>
+              {/* Deliverables */}
+              <div className="container-x !max-w-none border-t border-navy/10 py-8">
+                <div className="flex flex-col gap-4 md:flex-row md:items-baseline">
+                  <p className="label-blue md:w-40 md:shrink-0">Deliverables</p>
+                  <ul className="flex flex-wrap gap-x-8 gap-y-2">
+                    {project.deliverables.map((d) => (
+                      <li key={d} className="text-sm font-medium text-navy">
+                        <span className="mr-2 text-blue">—</span>
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+              </div>
+
+              {/* Design gallery */}
+              <div className="container-x !max-w-none border-t border-navy/10 py-10">
+                <p className="label-blue">Design</p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {project.images?.length
+                    ? project.images.map((img) => (
+                        <div key={img.src} className="relative aspect-[4/3] overflow-hidden bg-paper-2">
+                          <Image src={img.src} alt={img.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+                        </div>
+                      ))
+                    : project.gallery.map((v, i) => (
+                        <div key={`${v}-${i}`} className="group relative aspect-[4/3] overflow-hidden">
+                          <Mockup variant={v} palette={project.palette} business={project.business} />
+                        </div>
+                      ))}
+                </div>
+              </div>
+
+              <div className="container-x !max-w-none flex flex-col gap-4 border-t border-navy/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-muted">Need something like this for your business?</p>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  Start a project <ArrowUpRight size={14} aria-hidden />
+                </a>
               </div>
             </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
-  );
-}
-
-function Block({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <dt className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue">{label}</dt>
-      <dd className="mt-3 text-base leading-relaxed text-ink/85">{children}</dd>
-    </div>
   );
 }

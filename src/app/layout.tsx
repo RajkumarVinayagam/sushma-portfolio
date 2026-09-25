@@ -17,9 +17,9 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const title = "Sushma | Creative Communication & Digital Content Designer";
+const title = "Sushma — Creative Communication & Digital Content Designer";
 const description =
-  "Creative communication, content and digital design services by Sushma in Pondicherry. Pamphlets, catalogues, social media creatives, banners, content and digital design.";
+  "Creative communication, content and visual design for small businesses, creators and growing brands.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

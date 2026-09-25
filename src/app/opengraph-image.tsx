@@ -16,20 +16,20 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0b1f3f",
+          background: "#062b63",
           color: "#fff",
           fontFamily: "Georgia, serif",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: "#bfdbff" }}>
+          <span style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: "#9fd0fa" }}>
             Portfolio · {site.location}
           </span>
-          <div style={{ width: 22, height: 22, borderRadius: 999, background: "#ff6b4a" }} />
+          <div style={{ width: 22, height: 22, borderRadius: 999, background: "#3b9fef" }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: 170, lineHeight: 0.9, letterSpacing: -8, fontWeight: 600 }}>SUSHMA</span>
-          <span style={{ marginTop: 28, fontSize: 40, color: "#dbe8ff" }}>{site.role}</span>
+          <span style={{ marginTop: 28, fontSize: 40, color: "#eaf4ff" }}>{site.role}</span>
         </div>
         <span style={{ fontSize: 24, color: "rgba(255,255,255,0.6)", fontFamily: "sans-serif" }}>
           {site.description}
