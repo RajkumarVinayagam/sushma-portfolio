@@ -1,34 +1,56 @@
-# Sushma — Creative Communication & Digital Content Designer
+# Sushma — Personal Creative Portfolio
 
-A single-page creative portfolio for Sushma (BA.B.Ed English, Pondicherry University) aimed at
-small-business clients and internship opportunities. Built with Next.js, TypeScript, Tailwind CSS
-and Framer Motion, and ready to deploy on Vercel.
+Editorial portfolio for Sushma, an emerging creative professional working across writing,
+visual communication and digital content. Built with Next.js (App Router), TypeScript,
+Tailwind CSS 4, Framer Motion and Lucide icons.
+
+Live: https://sushma-portfolio-one.vercel.app
 
 ## 1. Project overview
 
+### Pages
+
+| Route | File | Notes |
+| --- | --- | --- |
+| `/` | `src/app/page.tsx` | Home: all sections below |
+| `/work/[slug]` | `src/app/work/[slug]/page.tsx` | One case-study page per project, statically generated |
+| 404 | `src/app/not-found.tsx` | |
+
+### Home sections
+
 | Section | Component | Content source |
 | --- | --- | --- |
-| Navbar / mobile menu | `src/components/Navbar.tsx` | `src/data/site.ts` (navLinks) |
-| Hero + animated "design desk" + marquees | `src/components/Hero.tsx`, `Marquee.tsx` | `src/data/site.ts` |
-| "Words are where I started" | `src/components/Words.tsx` | inline copy |
-| What I Make (service rows + hover preview) | `src/components/Services.tsx` | `src/data/services.ts` |
-| For Small Businesses | `src/components/ForBusinesses.tsx` | `src/data/services.ts` (businessExamples) |
-| Selected Work (editorial grid + filters) | `src/components/Portfolio.tsx`, `ProjectCard.tsx` | `src/data/projects.ts` |
-| Project case-study modal | `src/components/ProjectModal.tsx` | `src/data/projects.ts` |
-| CSS placeholder mockups | `src/components/Mockup.tsx` | — |
-| Skills | `src/components/Skills.tsx` | `src/data/skills.ts` |
-| From idea to design (scroll-driven) | `src/components/Process.tsx` | `src/data/skills.ts` (processStages) |
-| About / profile + resume download | `src/components/About.tsx` | `src/data/site.ts` |
-| Scroll progress bar | `src/components/ScrollProgress.tsx` | — |
-| Contact CTA | `src/components/Contact.tsx` | `src/data/site.ts` |
-| Floating WhatsApp button | `src/components/WhatsAppButton.tsx` | `src/data/site.ts` |
-| SEO / OG image / sitemap | `src/app/layout.tsx`, `opengraph-image.tsx`, `sitemap.ts`, `robots.ts` | `src/data/site.ts` |
+| Navigation (active-section indicator, mobile menu) | `Navbar.tsx` | `src/data/site.ts` (navLinks) |
+| Hero | `Hero.tsx` | `src/data/site.ts` (eyebrow, intro) |
+| About (includes education) | `About.tsx` | inline copy, `src/data/site.ts` |
+| Selected work (editorial gallery) | `Work.tsx` | `src/data/projects.ts` |
+| Creative process (5 steps) | `Process.tsx` | `src/data/skills.ts` (processSteps) |
+| Services (4 categories) with a compact skills strip | `Services.tsx` | `src/data/services.ts`, `src/data/skills.ts` (skillGroups) |
+| Contact | `Contact.tsx` | `src/data/site.ts` |
+| Footer (back to top) | `Footer.tsx` | `src/data/site.ts` |
 
-All copy that is likely to change lives in `src/data/`, not in components.
+### Shared pieces
+
+| Piece | File |
+| --- | --- |
+| Scroll reveals, image mask, staggered headlines | `src/components/Reveal.tsx` |
+| Project visual (real image, or concept artwork drawn in code) | `src/components/ProjectVisual.tsx`, `Mockup.tsx` |
+| Case-study gallery and lightbox | `src/components/CaseVisuals.tsx` |
+| Page fade transition | `src/app/template.tsx` |
+| Design tokens (colours, type, buttons) | `src/app/globals.css` |
+| SEO: metadata, OG image, sitemap, robots | `src/app/layout.tsx`, `opengraph-image.tsx`, `sitemap.ts`, `robots.ts` |
+
+### Design system
+
+- Colours: ivory `#F6F3ED`, beige `#E9E3D9`, charcoal `#22211F`, terracotta `#A76D55`.
+  Secondary text is `#6B6761` and small terracotta text is `#8A543E`; both are slightly
+  darker than the starting values so they pass WCAG AA on ivory.
+- Type: Instrument Serif (headlines) and DM Sans (body, navigation, metadata), loaded with
+  `next/font`.
 
 ## 2. Installation
 
-Requires Node.js 20.9 or newer (tested on Node 24).
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
@@ -42,91 +64,88 @@ npm run dev
 
 Open http://localhost:3000.
 
-## 4. Build & checks
+## 4. Build and checks
 
 ```bash
 npm run lint
 npx tsc --noEmit
 npm run build
-npm start
+npm run start
 ```
 
 ## 5. Environment variables
 
-None are required. The site is fully static.
+None.
 
 ## 6. Deploying to Vercel
 
-**Option A — Vercel CLI**
-
 ```bash
-npm i -g vercel
-vercel login
-vercel --prod
+npx vercel --prod
 ```
 
-**Option B — Git integration**
+or connect the GitHub repository in the Vercel dashboard so that every push deploys.
 
-1. Push this folder to a GitHub/GitLab/Bitbucket repository.
-2. In Vercel, click **Add New → Project**, import the repo and keep the detected settings
-   (framework: Next.js, build: `next build`).
-3. Deploy. Every push to the main branch redeploys automatically.
+## 7. Adding real assets
 
-After the first deploy, set `site.url` in `src/data/site.ts` to the final domain so canonical,
-OpenGraph and sitemap URLs are correct.
+Nothing is faked: while a field is empty the site shows a typographic or CSS stand-in.
 
-## 7. Replacing portfolio placeholders with real work
+| Asset | Where to put it | What to set |
+| --- | --- | --- |
+| Portrait | `public/portrait.jpg` | `portrait: "/portrait.jpg"` in `src/data/site.ts` |
+| Resume | `public/resume/Sushma-Resume.pdf` | `resumeUrl: "/resume/Sushma-Resume.pdf"` |
+| Instagram | — | `instagram: "https://instagram.com/..."` |
+| Project cover | `public/work/<name>.jpg` | `image` and `imageAlt` on the project |
+| Project gallery | `public/work/<name>-1.jpg` … | `images: [{ src, alt }, …]` on the project |
 
-The project cards use CSS "mockup" compositions until real artwork is available.
-
-1. Export the artwork as JPG/PNG/WebP, about 1600 px wide, ideally 4:3.
-2. Put it in `public/work/` (e.g. `public/work/bakery-poster.jpg`).
-3. In `src/data/projects.ts`, add to that project:
-
-   ```ts
-   image: "/work/bakery-poster.jpg",
-   imageAlt: "Weekend offer poster for a neighbourhood bakery",
-   ```
-
-The image replaces the main mockup on the card and at the top of the case study. To replace the
-"Design" gallery too, add `images: [{ src: "/work/a.jpg", alt: "..." }, ...]`.
+Export artwork at about 2000 px on the long side. `next/image` resizes, converts and
+lazy-loads it automatically.
 
 ## 8. Editing contact information
 
-Everything is in `src/data/site.ts`:
+All contact details live in `src/data/site.ts`: `email`, `phoneDisplay`, `whatsappNumber`
+(international format, digits only), `whatsappMessage` and `location`.
 
-- `whatsappNumber` — international format, digits only (e.g. `918072087740`).
-- `whatsappMessage` — the pre-filled WhatsApp message.
-- `email`, `phoneDisplay`, `location`.
-- `instagram` — add a full URL to show the Instagram button (hidden while empty).
-- `resumeUrl` — path to the PDF. Place the file at `public/resume/Sushma-Resume.pdf`.
+## 9. Adding a project
 
-## 9. Adding a new project
-
-Append an object to the `projects` array in `src/data/projects.ts`:
+Append an object to `projects` in `src/data/projects.ts`. A case-study page, the gallery
+entry, the sitemap entry and previous/next links are generated from it.
 
 ```ts
 {
-  slug: "cafe-launch",              // unique, URL-safe
-  title: "Cafe Launch Kit",
-  summary: "Menu + Instagram + offer poster",
-  categories: ["Print", "Social Media"], // Branding | Print | Social Media | Content | Digital
-  business: "Neighbourhood Cafe", // fictional name shown inside the mockup
-  mockup: "menu",                   // poster | catalogue | social | menu | banner | editorial | phone | card | web
-  gallery: ["phone", "card"],      // extra mockups for the case-study gallery
+  slug: "cafe-launch",              // unique, used in the URL: /work/cafe-launch
+  title: "Cafe Launch Set",
+  business: "Neighbourhood Cafe",   // fictional name, or "Personal project"
+  summary: "Menu · Offer card · Launch posts",
+  categories: ["Print", "Social Media"],
+  mockup: "cafe-menu",              // main piece: an artwork id from MockupVariant in projects.ts
+  gallery: ["cafe-post", "cafe-card"], // supporting pieces
   palette: { bg: "#F4EFE6", ink: "#1E1B16", accent: "#2F6B4F" },
-  image: "/work/cafe-launch.jpg",   // optional — see section 7
-  brief: "...",
-  idea: "...",
+  overview: "...",    // one sentence: what the project is
+  brief: "...",       // the communication problem
+  objective: "...",   // what the piece must achieve
+  audience: "...",    // who it is for and where they see it
+  concept: "...",     // the single idea behind the work
+  direction: "...",   // tone and overall look
+  approach: "...",    // hierarchy and adaptation across formats
+  typography: "...",  // typeface and colour choices
   deliverables: ["...", "..."],
+  outcome: "...",     // what was produced and where it stands; never invent results
 }
 ```
 
-The card, category filter and case-study modal pick it up automatically.
+The concept artwork lives in `src/components/Mockup.tsx`, one entry per artwork id, with its
+caption in `artLabels` (`src/data/projects.ts`). A new project needs either new entries there
+or real images (`image`, `images`).
 
-## Accessibility & motion
+Concept projects must stay labelled as concepts. A project whose `business` is anything
+other than `"Personal project"` is shown as a fictional business. For real client work,
+adjust the labels in `Work.tsx` and `src/app/work/[slug]/page.tsx`, and describe only
+results that actually happened.
 
-- Semantic landmarks, heading hierarchy, focus states, skip link, keyboard-operable modal with
-  focus trap and Escape-to-close.
-- `MotionConfig reducedMotion="user"` plus CSS media queries honour `prefers-reduced-motion`;
-  hover-reveals fall back to always-visible content on touch devices.
+## Accessibility and motion
+
+- Semantic landmarks, a skip link, labelled sections and visible focus styles.
+- The mobile menu and lightbox trap focus, close on Escape and lock page scroll; the
+  lightbox also responds to the arrow keys.
+- Animations respect `prefers-reduced-motion` (Framer Motion `reducedMotion="user"`, image
+  masks are skipped, CSS animation is disabled).

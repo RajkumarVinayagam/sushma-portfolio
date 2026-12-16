@@ -1,145 +1,146 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { mailtoLink, navLinks, site, whatsappLink } from "@/data/site";
+import { mailtoLink, navLinks, site } from "@/data/site";
 import { easeOut } from "@/lib/motion";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
+  const [open, setOpen] = useState(false);
+  const [section, setSection] = useState<string>("top");
+  // On case-study pages the "Work" link is the active one.
+  const active = onHome ? section : "work";
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const onChange = () => mq.matches && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    mq.addEventListener("change", onChange);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      mq.removeEventListener("change", onChange);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Active section indicator (home page only).
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!onHome) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setSection(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const l of navLinks) {
+      const el = document.getElementById(l.id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [onHome]);
+
+  // Mobile menu: lock scroll and close on Escape.
+  useEffect(() => {
+    if (!open) return;
+    document.body.dataset.modalOpen = "true";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      delete document.body.dataset.modalOpen;
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
-      >
-        Skip to content
-      </a>
-
-      <div
-        className={`transition-[background-color,backdrop-filter,box-shadow] duration-500 ${
-          scrolled && !open ? "bg-paper/80 shadow-[0_1px_0_0_rgba(6,43,99,0.08)] backdrop-blur-md" : "bg-transparent"
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          scrolled && !open ? "border-b border-ink/10 bg-ivory/85 backdrop-blur-md" : "border-b border-transparent"
         }`}
       >
-        <nav
-          className={`container-x flex items-center justify-between transition-[height] duration-500 ${
-            scrolled ? "h-14 sm:h-16" : "h-20 sm:h-24"
-          }`}
-          aria-label="Primary"
-        >
-          <a href="#top" className="display text-xl font-semibold tracking-tight text-navy">
-            Sushma<span className="text-blue">.</span>
-          </a>
+        <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between lg:h-[4.5rem]">
+          <Link href="/#top" onClick={() => setOpen(false)} className="flex items-baseline gap-2 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.16em] text-ink sm:text-[12px] sm:tracking-[0.2em]">
+            {site.name}
+            <span className="text-stone">/ Personal Portfolio</span>
+          </Link>
 
-          <ul className="hidden items-center gap-10 lg:flex">
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="link-underline text-[12px] font-semibold uppercase tracking-[0.18em] text-ink/80 hover:text-navy">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-4">
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline hidden items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-navy sm:inline-flex"
-            >
-              Let&apos;s talk <ArrowUpRight size={14} aria-hidden />
-            </a>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((o) => !o)}
-              className="relative grid h-11 w-11 place-items-center text-navy lg:hidden"
-            >
-              <span className={`absolute h-px w-6 bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1.5"}`} />
-              <span className={`absolute h-px w-6 bg-current transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1.5"}`} />
-            </button>
+          <div className="hidden items-center gap-9 lg:flex">
+            <ul className="flex items-center gap-8">
+              {navLinks.map((l) => (
+                <li key={l.id}>
+                  <Link
+                    href={l.href}
+                    aria-current={active === l.id ? "true" : undefined}
+                    className={`relative py-2 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 ${
+                      active === l.id ? "text-ink" : "text-stone hover:text-ink"
+                    }`}
+                  >
+                    {l.label}
+                    {active === l.id && (
+                      <motion.span layoutId="nav-active" className="absolute inset-x-0 -bottom-0.5 h-px bg-clay" transition={{ duration: 0.5, ease: easeOut }} />
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/#contact" className="flex items-center gap-2.5 rounded-full border border-ink/20 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-ivory">
+              <span className="h-1.5 w-1.5 rounded-full bg-clay" aria-hidden />
+              Open to projects
+            </Link>
           </div>
-        </nav>
-      </div>
 
-      {/* Fullscreen mobile menu */}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="relative -mr-2 grid h-11 w-11 place-items-center lg:hidden"
+          >
+            <span className={`absolute h-px w-6 bg-ink transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
+            <span className={`absolute h-px w-6 bg-ink transition-transform duration-500 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
+          </button>
+        </nav>
+      </header>
+
       <AnimatePresence>
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-0 z-[-1] flex flex-col bg-navy pt-24 text-white lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            transition={{ duration: 0.7, ease: easeOut }}
+            className="fixed inset-0 z-40 flex flex-col bg-beige px-5 pb-8 pt-24 sm:px-8 lg:hidden"
           >
-            <ul className="container-x flex flex-1 flex-col justify-center gap-2">
+            <ul className="flex flex-1 flex-col justify-center">
               {navLinks.map((l, i) => (
-                <motion.li
-                  key={l.href}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + 0.06 * i, duration: 0.6, ease: easeOut }}
-                  className="overflow-hidden"
-                >
-                  <a
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="display flex items-baseline gap-4 py-2 text-[clamp(2.8rem,12vw,4.5rem)] font-medium"
+                <li key={l.id} className="overflow-hidden border-b border-ink/15">
+                  <motion.div
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.8, ease: easeOut, delay: 0.15 + i * 0.06 }}
                   >
-                    <span className="font-sans text-xs tracking-[0.2em] text-sky">0{i + 1}</span>
-                    {l.label}
-                  </a>
-                </motion.li>
+                    <Link href={l.href} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-3">
+                      <span className={`display text-[clamp(2.6rem,13vw,4rem)] ${active === l.id ? "italic text-clay-deep" : "text-ink"}`}>{l.label}</span>
+                      <span className="eyebrow">0{i + 1}</span>
+                    </Link>
+                  </motion.div>
+                </li>
               ))}
             </ul>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="container-x border-t border-white/15 py-6 text-sm text-white/70"
-            >
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-light w-full" onClick={() => setOpen(false)}>
-                Let&apos;s talk on WhatsApp <ArrowUpRight size={14} aria-hidden />
+            <div className="mt-8 flex flex-col gap-1 text-sm text-ink">
+              <a href={mailtoLink} className="break-all underline underline-offset-4">
+                {site.email}
               </a>
-              <div className="mt-5 flex flex-wrap justify-between gap-2">
-                <a href={mailtoLink} className="hover:text-white">
-                  {site.email}
-                </a>
-                <span>{site.location}</span>
-              </div>
-            </motion.div>
+              <span className="text-stone">{site.location}</span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

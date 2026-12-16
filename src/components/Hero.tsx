@@ -1,237 +1,131 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { forwardRef, useRef } from "react";
-import { marqueeItems, site, whatsappLink } from "@/data/site";
+import Link from "next/link";
+import { useRef } from "react";
+import { projects } from "@/data/projects";
+import { site } from "@/data/site";
 import { easeOut } from "@/lib/motion";
-import MagneticButton from "./MagneticButton";
-import Marquee from "./Marquee";
+import ProjectVisual from "./ProjectVisual";
+import { MaskReveal, Reveal, RevealLines } from "./Reveal";
 
-const labels = [
-  { text: "Content", cls: "left-[2%] top-[4%]" },
-  { text: "Design", cls: "right-[4%] top-[12%]" },
-  { text: "Social", cls: "left-[6%] bottom-[10%]" },
-  { text: "Digital", cls: "right-[2%] bottom-[24%]" },
-];
+const featured = projects[0];
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 50, damping: 20 });
-  const sy = useSpring(my, { stiffness: 50, damping: 20 });
-  const deskRef = useRef<HTMLDivElement>(null);
-
-  const onMove = (e: React.PointerEvent) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const r = deskRef.current?.getBoundingClientRect();
-    if (!r) return;
-    mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-    my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-  };
-  const reset = () => {
-    mx.set(0);
-    my.set(0);
-  };
-
-  const rise = (delay: number) => ({
-    initial: { opacity: 0, y: 28 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, ease: easeOut, delay },
-  });
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  // Subtle parallax: the arch drifts slower than the page, the preview slightly faster.
+  const archY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36 lg:pt-44" onPointerMove={onMove} onPointerLeave={reset}>
-      {/* fine dot grid, no gradients */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.5]"
-        style={{
-          backgroundImage: "radial-gradient(rgba(6,43,99,0.16) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "radial-gradient(ellipse at 75% 35%, black 10%, transparent 65%)",
-        }}
-      />
-
+    <section ref={ref} id="top" className="relative overflow-hidden pt-24 lg:pt-32" aria-labelledby="hero-heading">
       <div className="container-x">
-        <motion.p {...rise(0)} className="label-blue flex items-center gap-3">
-          <span className="h-px w-8 bg-blue" />
-          {site.location} · Open to projects &amp; internships
-        </motion.p>
+        <Reveal immediate className="flex items-center justify-between gap-6">
+          <p className="eyebrow-clay">{site.eyebrow}</p>
+          <p className="eyebrow hidden sm:block">Portfolio — {new Date().getFullYear()}</p>
+        </Reveal>
 
-        {/* Oversized name spans the full width; everything else sits beneath it. */}
-        <h1 className="display text-navy">
-          <motion.span
-            {...rise(0.05)}
-            className="block text-[clamp(4.6rem,15.5vw,15rem)] font-semibold leading-[0.82] tracking-[-0.05em]"
-          >
-            SUSHMA
-          </motion.span>
-          <motion.span
-            {...rise(0.18)}
-            className="mt-6 block text-[clamp(1.5rem,3.2vw,2.5rem)] font-normal leading-[1.08] text-ink/85"
-          >
-            Creative Communication
-            <br />
-            <span className="italic text-blue">&amp;</span> Digital Content Designer
-          </motion.span>
-        </h1>
+        <div className="relative mt-8 grid gap-y-12 lg:mt-10 lg:grid-cols-12 lg:gap-x-8">
+          {/* Headline: overlaps the visual column on large screens */}
+          <div className="relative z-10 lg:col-span-9 lg:row-start-1 lg:col-start-1">
+            <h1 id="hero-heading" className="display text-[clamp(2.9rem,9.4vw,9.75rem)] leading-[0.92]">
+              <RevealLines immediate delay={0.15} lines={["Ideas deserve", "to be seen."]} />
+              <RevealLines
+                immediate
+                delay={0.4}
+                className="lg:pl-[8%]"
+                lineClassName="italic text-clay"
+                lines={["Stories deserve", "to be felt."]}
+              />
+            </h1>
 
-        <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-7">
-            <motion.p {...rise(0.3)} className="display max-w-2xl text-[clamp(1.25rem,2.2vw,1.75rem)] leading-snug text-ink">
-              “{site.tagline}”
-            </motion.p>
-
-            <motion.div {...rise(0.42)} className="mt-10 flex flex-wrap items-center gap-3">
-              <MagneticButton>
-                <a href="#work" className="btn-primary">
-                  Explore work <ArrowDown size={14} aria-hidden />
-                </a>
-              </MagneticButton>
-              <MagneticButton>
-                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-outline">
-                  Work with me <ArrowUpRight size={14} aria-hidden />
-                </a>
-              </MagneticButton>
-            </motion.div>
+            <div className="mt-10 grid gap-8 sm:grid-cols-12 lg:mt-14">
+              <Reveal immediate delay={0.75} className="sm:col-span-8 lg:col-span-6 lg:col-start-2">
+                <p className="text-lg leading-relaxed text-ink/80 sm:text-xl">{site.intro}</p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link href="/#work" className="btn-dark">
+                    Explore Selected Work <ArrowDown size={14} aria-hidden />
+                  </Link>
+                  <Link href="/#contact" className="btn-line">
+                    Let&apos;s Connect <ArrowUpRight size={14} aria-hidden />
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
           </div>
 
-          <div className="lg:col-span-5 lg:-mt-32">
-            <DesignDesk ref={deskRef} sx={sx} sy={sy} />
+          {/* Editorial composition: arch, accent disc and a project preview */}
+          <div className="relative lg:col-span-4 lg:col-start-9 lg:row-start-1" aria-hidden="true">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm lg:ml-auto lg:mr-0 lg:max-w-none">
+              <motion.div style={{ y: archY }} className="absolute inset-y-0 right-0 w-[78%]">
+                <MaskReveal immediate delay={0.3} className="h-full w-full rounded-t-full">
+                  <div className="h-full w-full rounded-t-full bg-beige" />
+                </MaskReveal>
+              </motion.div>
+
+              <motion.div
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 1.1, ease: easeOut, delay: 0.9 }}
+                className="absolute right-[10%] top-[16%] h-[26%] w-[32%] rounded-full bg-clay"
+              />
+
+              {/* Rotating typographic seal */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1, delay: 1.3 }}
+                className="absolute -right-2 bottom-[6%] h-24 w-24 sm:h-28 sm:w-28 lg:-right-4"
+              >
+                <svg viewBox="0 0 100 100" className="spin-slow h-full w-full text-ink">
+                  <defs>
+                    <path id="seal" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+                  </defs>
+                  <text fontSize="8.4" letterSpacing="2.6" fill="currentColor" style={{ fontFamily: "var(--font-sans)", textTransform: "uppercase" }}>
+                    <textPath href="#seal">Words · Visuals · Digital · Words · Visuals ·</textPath>
+                  </text>
+                </svg>
+              </motion.div>
+
+              <motion.div style={{ y: cardY }} className="absolute bottom-[9%] left-0 w-[62%]">
+                <MaskReveal immediate delay={0.7} className="group relative aspect-[4/5] w-full shadow-[0_30px_60px_-30px_rgba(34,33,31,0.45)]">
+                  <ProjectVisual project={featured} sizes="(min-width: 1024px) 20vw, 60vw" priority />
+                </MaskReveal>
+                <p className="eyebrow mt-3">
+                  Fig. 01 — {featured.title}
+                  <br />
+                  Self-initiated concept
+                </p>
+              </motion.div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Marquee system: two rows, opposite directions, one outlined */}
-      <div className="mt-20 border-y border-navy/10 py-3 text-navy sm:mt-28">
-        <Marquee items={marqueeItems} duration={55} />
-        <Marquee items={[...marqueeItems].reverse()} reverse outline duration={70} className="mt-1" />
+        {/* Metadata strip */}
+        <Reveal immediate delay={1} className="mt-16 lg:mt-24">
+          <dl className="grid gap-x-8 gap-y-5 border-t border-ink/15 py-6 text-sm sm:grid-cols-3 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <dt className="eyebrow">Based in</dt>
+              <dd className="mt-1.5 text-ink">{site.location}</dd>
+            </div>
+            <div className="lg:col-span-4">
+              <dt className="eyebrow">Studying</dt>
+              <dd className="mt-1.5 text-ink">
+                {site.degree}, {site.university}
+              </dd>
+            </div>
+            <div className="lg:col-span-4">
+              <dt className="eyebrow">Open to</dt>
+              <dd className="mt-1.5 text-ink">Internships, freelance projects and collaborations</dd>
+            </div>
+            <div className="hidden items-end justify-end lg:col-span-1 lg:flex">
+              <span className="eyebrow [writing-mode:vertical-rl]">Scroll</span>
+            </div>
+          </dl>
+        </Reveal>
       </div>
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-
-type DeskProps = { sx: MotionValue<number>; sy: MotionValue<number> };
-
-const DesignDesk = forwardRef<HTMLDivElement, DeskProps>(function DesignDesk({ sx, sy }, ref) {
-  const x1 = useTransform(sx, (v) => v * -14);
-  const y1 = useTransform(sy, (v) => v * -10);
-  const x2 = useTransform(sx, (v) => v * 18);
-  const y2 = useTransform(sy, (v) => v * 14);
-  const x3 = useTransform(sx, (v) => v * -24);
-  const y3 = useTransform(sy, (v) => v * 18);
-  const x4 = useTransform(sx, (v) => v * 8);
-  const y4 = useTransform(sy, (v) => v * -20);
-
-  const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 40 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 1, ease: easeOut, delay },
-  });
-
-  return (
-    <div
-      ref={ref}
-      className="relative mx-auto aspect-[4/5] w-full max-w-[440px] lg:aspect-[5/4] lg:max-w-none"
-      role="img"
-      aria-label="Illustration: a poster, an Instagram post, a catalogue spread and a visiting card floating over a designer's desk, with the labels Content, Design, Social and Digital."
-    >
-      {/* Desk: flat navy block with a hairline grid */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, ease: easeOut }}
-        className="absolute inset-x-[8%] bottom-[6%] top-[12%] bg-navy"
-      >
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-[10px] lg:block font-semibold uppercase tracking-[0.3em] text-white/50">
-          Design desk · 2026
-        </div>
-      </motion.div>
-
-      {/* Floating labels */}
-      {labels.map((l, i) => (
-        <motion.span
-          key={l.text}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.9 + i * 0.1, duration: 0.6, ease: easeOut }}
-          className={`absolute z-20 border border-navy bg-paper px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-navy ${l.cls} ${
-            i % 2 ? "float-fast" : "float-slow"
-          }`}
-        >
-          {l.text}
-        </motion.span>
-      ))}
-
-      {/* Poster */}
-      <motion.div {...enter(0.25)} style={{ x: x1, y: y1 }} className="absolute left-[12%] top-[6%] w-[44%] float-slow">
-        <div className="sheet aspect-[3/4] -rotate-6 bg-white p-4">
-          <div className="text-[8px] font-bold uppercase tracking-[0.28em] text-blue">Local Bakery</div>
-          <div className="display mt-3 text-[clamp(1.4rem,3vw,2rem)] leading-[0.9] text-navy">
-            Weekend
-            <br />
-            Offer
-          </div>
-          <div className="mt-4 space-y-1.5">
-            <div className="h-1.5 w-full rounded-full bg-navy/15" />
-            <div className="h-1.5 w-4/5 rounded-full bg-navy/15" />
-            <div className="h-1.5 w-3/5 rounded-full bg-navy/15" />
-          </div>
-          <div className="mt-4 inline-block bg-navy px-2.5 py-1 text-[9px] font-bold text-white">Sat – Sun</div>
-        </div>
-      </motion.div>
-
-      {/* Instagram post */}
-      <motion.div {...enter(0.4)} style={{ x: x2, y: y2 }} className="absolute right-[8%] top-[20%] w-[42%] float-fast">
-        <div className="sheet aspect-square rotate-3 bg-white p-3">
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-4 rounded-full bg-blue" />
-            <div className="text-[7px] font-bold uppercase tracking-[0.2em] text-navy">Urban Boutique</div>
-          </div>
-          <div className="mt-3 aspect-[4/3] bg-blue-soft" />
-          <div className="display mt-2 text-sm leading-none text-navy">New arrivals</div>
-          <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-navy/15" />
-        </div>
-      </motion.div>
-
-      {/* Catalogue */}
-      <motion.div {...enter(0.55)} style={{ x: x3, y: y3 }} className="absolute bottom-[16%] left-[16%] w-[50%] float-slow">
-        <div className="sheet grid aspect-[4/3] rotate-2 grid-cols-2 bg-paper">
-          <div className="border-r border-navy/10 p-3">
-            <div className="text-[7px] font-bold uppercase tracking-[0.25em] text-blue">Studio 27</div>
-            <div className="mt-2 grid grid-cols-2 gap-1.5">
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="aspect-square bg-navy/10" />
-              ))}
-            </div>
-          </div>
-          <div className="p-3">
-            <div className="aspect-[4/5] bg-sky/50" />
-            <div className="mt-2 h-1 w-3/4 rounded-full bg-navy/20" />
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Visiting card */}
-      <motion.div {...enter(0.7)} style={{ x: x4, y: y4 }} className="absolute bottom-[10%] right-[10%] w-[36%] float-fast">
-        <div className="sheet relative aspect-[7/4] -rotate-6 bg-blue p-3 text-white">
-          <div className="display text-base leading-none">Neighbourhood Cafe</div>
-          <div className="mt-1 text-[7px] uppercase tracking-[0.2em] opacity-80">Est. 2026</div>
-          <div className="absolute bottom-3 right-3 h-3 w-3 rounded-full border border-white/70" />
-        </div>
-      </motion.div>
-    </div>
-  );
-});

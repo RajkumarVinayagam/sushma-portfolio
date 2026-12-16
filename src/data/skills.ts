@@ -1,79 +1,53 @@
-export type Level = "Comfortable" | "Working knowledge" | "Developing";
-
 export type SkillGroup = {
   title: string;
+  /** Not shown at present; kept as a short description of the group. */
   note: string;
-  skills: { name: string; level: Level }[];
+  skills: string[];
 };
 
+/** Plain grouped labels. No percentages or levels: nothing here is claimed as expert-level. */
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Content",
-    note: "Where I started",
-    skills: [
-      { name: "Creative Writing", level: "Comfortable" },
-      { name: "Copywriting Fundamentals", level: "Working knowledge" },
-      { name: "Caption Writing", level: "Comfortable" },
-      { name: "Storytelling", level: "Comfortable" },
-      { name: "Research", level: "Comfortable" },
-      { name: "Editing", level: "Comfortable" },
-    ],
+    title: "Creative",
+    note: "How I see",
+    skills: ["Visual storytelling", "Typography", "Layout design", "Photography", "Creative exploration"],
   },
   {
-    title: "Design",
-    note: "Mostly in Canva",
-    skills: [
-      { name: "Canva", level: "Comfortable" },
-      { name: "Poster Design", level: "Working knowledge" },
-      { name: "Pamphlet Design", level: "Working knowledge" },
-      { name: "Catalogue Design", level: "Developing" },
-      { name: "Social Media Design", level: "Working knowledge" },
-      { name: "Typography", level: "Developing" },
-      { name: "Layout Design", level: "Working knowledge" },
-    ],
+    title: "Communication",
+    note: "Where I started",
+    skills: ["Creative writing", "Content writing", "Research", "Storytelling", "Communication"],
   },
   {
     title: "Digital",
-    note: "Learning by building",
-    skills: [
-      { name: "Digital Content", level: "Comfortable" },
-      { name: "Presentations", level: "Comfortable" },
-      { name: "Basic Websites", level: "Developing" },
-      { name: "Landing Pages", level: "Developing" },
-      { name: "Digital Communication", level: "Comfortable" },
-    ],
-  },
-  {
-    title: "Creative",
-    note: "How I see things",
-    skills: [
-      { name: "Photography", level: "Working knowledge" },
-      { name: "Visual Storytelling", level: "Working knowledge" },
-      { name: "Concept Development", level: "Working knowledge" },
-      { name: "Creative Thinking", level: "Comfortable" },
-    ],
+    note: "What I work in",
+    skills: ["Canva", "Social media design", "Presentation design", "Basic website development"],
   },
 ];
 
-export const processStages = [
+export const processSteps = [
   {
-    word: "Idea",
-    text: "What does the business need people to know, feel or do?",
+    title: "Discover",
+    summary: "Understanding the brief and audience.",
+    text: "What should someone know, feel or do after seeing this, and who are they? I write the answer down before anything else.",
   },
   {
-    word: "Words",
-    text: "Write the message first — headline, offer, the one line that matters.",
+    title: "Explore",
+    summary: "Researching references and creative possibilities.",
+    text: "I collect references, look at how similar messages are usually handled, and note what could be done differently.",
   },
   {
-    word: "Visual",
-    text: "Find the direction: references, colour, type, the mood of the piece.",
+    title: "Conceptualise",
+    summary: "Developing the message and visual direction.",
+    text: "The headline and essential details are written first. Type, colour and composition are then chosen to support them.",
   },
   {
-    word: "Design",
-    text: "Build the layout around the words so nothing competes with the message.",
+    title: "Create",
+    summary: "Translating ideas into visual and written communication.",
+    text: "The layout is built around the words. Hierarchy comes first and decoration comes last.",
   },
   {
-    word: "Delivery",
-    text: "Refine with feedback and hand over clean, ready-to-print or ready-to-post files.",
+    title: "Refine",
+    summary: "Improving and presenting the final work.",
+    text: "I check legibility at real size, apply feedback and prepare files that are ready to print or post.",
   },
 ];

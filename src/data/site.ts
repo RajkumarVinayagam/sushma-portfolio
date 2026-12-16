@@ -4,23 +4,18 @@
  */
 export const site = {
   name: "Sushma",
-  role: "Creative Communication & Digital Content Designer",
-  tagline: "I turn ideas, products and small businesses into content people notice.",
+  role: "Creative Communication & Visual Storytelling",
+  eyebrow: "Creative Communication · Visual Storytelling",
+  intro:
+    "I'm Sushma, an emerging creative professional exploring the intersection of words, visuals and digital communication.",
   description:
-    "Creative communication, content and visual design for small businesses, creators and growing brands.",
+    "Portfolio of Sushma, an emerging creative professional in Pondicherry working across writing, visual communication and digital content.",
   location: "Pondicherry, India",
   university: "Pondicherry University",
   degree: "BA.B.Ed English",
   graduation: "2028",
   languages: ["English", "Tamil", "French"],
-  interests: [
-    "Reading",
-    "Content creation",
-    "Photography",
-    "Social media",
-    "Creative projects",
-    "Digital communication",
-  ],
+  interests: ["Reading", "Photography", "Content creation", "Social media", "Digital communication"],
 
   // Contact — the WhatsApp number must be in international format without "+" or spaces.
   phoneDisplay: "+91 80720 87740",
@@ -28,10 +23,11 @@ export const site = {
   whatsappMessage:
     "Hi Sushma, I saw your portfolio and would like to discuss a design/content project.",
   email: "sushmavenmathi@gmail.com",
-  instagram: "" as string, // e.g. "https://instagram.com/yourhandle" — leave empty to hide the Instagram link.
 
-  // Put the PDF at public/resume/Sushma-Resume.pdf (or change this path).
-  resumeUrl: "/resume/Sushma-Resume.pdf",
+  // Optional. Leave empty to hide; nothing is shown until a genuine URL or file is added.
+  instagram: "" as string, // e.g. "https://instagram.com/yourhandle"
+  portrait: "" as string, // e.g. "/portrait.jpg" (place the file in /public)
+  resumeUrl: "" as string, // e.g. "/resume/Sushma-Resume.pdf" (place the file in /public/resume)
 
   // Used for canonical URLs / OpenGraph.
   url: "https://sushma-portfolio-one.vercel.app",
@@ -42,25 +38,16 @@ export const whatsappLink = `https://wa.me/${site.whatsappNumber}?text=${encodeU
 )}`;
 
 export const mailtoLink = `mailto:${site.email}?subject=${encodeURIComponent(
-  "Project enquiry from your portfolio",
+  "Enquiry from your portfolio",
 )}`;
 
-export const navLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-] as const;
+export const telLink = `tel:+${site.whatsappNumber}`;
 
-export const marqueeItems = [
-  "Pamphlets",
-  "Catalogues",
-  "Social media",
-  "Content",
-  "Banners",
-  "Digital",
-  "Menus",
-  "Posters",
-  "Captions",
-  "Landing pages",
-];
+/** `id` is the section observed for the active-link indicator on the home page. */
+export const navLinks = [
+  { label: "Home", href: "/#top", id: "top" },
+  { label: "About", href: "/#about", id: "about" },
+  { label: "Work", href: "/#work", id: "work" },
+  { label: "Services", href: "/#services", id: "services" },
+  { label: "Contact", href: "/#contact", id: "contact" },
+] as const;

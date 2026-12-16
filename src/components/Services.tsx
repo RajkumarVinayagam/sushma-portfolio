@@ -1,146 +1,81 @@
-"use client";
-
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import Link from "next/link";
 import { services } from "@/data/services";
-import { whatsappLink } from "@/data/site";
-import { easeOut, fadeUp, viewportOnce } from "@/lib/motion";
-import Mockup from "./Mockup";
+import { skillGroups } from "@/data/skills";
+import { Reveal, RevealLines } from "./Reveal";
 
-const previewPalette = { bg: "#EAF4FF", ink: "#062B63", accent: "#3B9FEF" };
-
+/** Typography-led service list with a compact skills strip. No icons, no cards. */
 export default function Services() {
-  const [active, setActive] = useState(0);
-  const current = services[active];
-
   return (
-    <section id="services" className="bg-white py-24 sm:py-36" aria-labelledby="services-heading">
+    <section id="services" className="bg-ink py-28 text-ivory sm:py-36 lg:py-44" aria-labelledby="services-heading">
       <div className="container-x">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce}>
-            <p className="label-blue">Services</p>
-            <h2 id="services-heading" className="display mt-5 text-[clamp(2.6rem,7vw,6.5rem)] font-medium text-navy">
-              What I make
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-9">
+            <Reveal>
+              <p className="eyebrow text-clay-soft">(04) Services</p>
+            </Reveal>
+            <h2 id="services-heading" className="h-section mt-6">
+              <RevealLines lines={["What I can bring", <span key="a" className="italic text-clay-soft">to the table.</span>]} />
             </h2>
-          </motion.div>
-          <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="visible" viewport={viewportOnce} className="max-w-sm text-base text-muted">
-            Practical communication materials for small businesses — from the shop window to the
-            phone screen. Hover a row to see the kind of piece it covers.
-          </motion.p>
+          </div>
+          <Reveal delay={0.1} className="lg:col-span-3 lg:pb-3">
+            <p className="text-base leading-relaxed text-ivory/70">
+              Four areas where I can be useful to a small business, a creator or a team that needs an
+              extra pair of hands.
+            </p>
+          </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Rows */}
-          <ul className="border-t border-navy/15 lg:col-span-7" onMouseLeave={() => undefined}>
-            {services.map((s, i) => {
-              const isActive = i === active;
-              return (
-                <motion.li
-                  key={s.number}
-                  variants={fadeUp}
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={viewportOnce}
-                  className="border-b border-navy/15"
-                >
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onClick={() => setActive(i)}
-                    aria-expanded={isActive}
-                    aria-controls={`service-${s.number}`}
-                    className="group grid w-full grid-cols-[3rem_1fr] items-start gap-4 py-8 text-left sm:grid-cols-[4rem_1fr_auto] sm:py-10"
-                  >
-                    <span className={`display pt-2 text-xl transition-colors ${isActive ? "text-blue" : "text-navy/40"}`}>
-                      {s.number}
-                    </span>
-                    <span>
-                      <span
-                        className={`display block text-[clamp(2.4rem,6vw,5rem)] font-medium leading-none transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                          isActive ? "translate-x-2 text-navy" : "text-navy/70"
-                        }`}
-                      >
-                        {s.title}
-                      </span>
-                      <span className="mt-3 block max-w-md text-sm leading-relaxed text-muted">{s.description}</span>
-                    </span>
-                    <span className={`hidden pt-3 transition-all duration-500 sm:block ${isActive ? "rotate-45 text-blue" : "text-navy/30"}`}>
-                      <ArrowUpRight size={22} aria-hidden />
-                    </span>
-                  </button>
-
-                  <div
-                    id={`service-${s.number}`}
-                    className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="grid gap-6 pb-8 pl-12 sm:pl-16 md:grid-cols-[1fr_auto]">
-                        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                          {s.items.map((item) => (
-                            <li key={item} className="text-sm font-medium text-navy">
-                              <span className="mr-2 text-blue">—</span>
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                        {/* Inline preview for touch / small screens */}
-                        <div className="group relative aspect-[4/3] w-full max-w-[260px] lg:hidden">
-                          <Mockup variant={s.preview} palette={previewPalette} business={s.business} />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.li>
-              );
-            })}
-          </ul>
-
-          {/* Sticky preview panel (desktop) */}
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28">
-              <div className="group relative aspect-[4/5] w-full overflow-hidden bg-paper-2">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={current.number}
-                    initial={{ opacity: 0, y: 24, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -16, scale: 0.98 }}
-                    transition={{ duration: 0.5, ease: easeOut }}
-                    className="absolute inset-0"
-                  >
-                    <Mockup variant={current.preview} palette={previewPalette} business={current.business} />
-                  </motion.div>
-                </AnimatePresence>
-                <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2">
-                  <span className="label bg-white/90 px-2 py-1 text-navy">
-                    {current.number} · {current.title}
-                  </span>
+        <ul className="mt-16 border-t border-ivory/15 lg:mt-24">
+          {services.map((s, i) => (
+            <li key={s.number} className="group border-b border-ivory/15">
+              <Reveal delay={i * 0.05} className="grid gap-x-8 gap-y-6 py-10 lg:grid-cols-12 lg:py-14">
+                <p className="eyebrow-light lg:col-span-1 lg:pt-4">{s.number}</p>
+                {/* Alternate rows are indented so the list reads as a composition, not a table */}
+                <h3 className={`display text-[clamp(2.5rem,5.6vw,5.5rem)] leading-[0.95] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 lg:col-span-6 ${i % 2 ? "lg:pl-[12%]" : ""}`}>
+                  {s.title} <span className="italic text-clay-soft">{s.accent}</span>
+                </h3>
+                <div className="lg:col-span-4 lg:col-start-9 lg:pt-3">
+                  <p className="text-[15px] leading-relaxed text-ivory/70">{s.description}</p>
+                  <ul className="mt-5 flex flex-wrap gap-x-2 gap-y-1 text-[15px] text-ivory">
+                    {s.items.map((item, j) => (
+                      <li key={item} className="flex items-center gap-2">
+                        {item}
+                        {j < s.items.length - 1 && <span aria-hidden className="text-clay-soft">/</span>}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-              <div className="mt-5 flex items-center justify-between">
-                <p className="label">Concept preview · {current.business}</p>
-                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="link-underline text-[12px] font-semibold uppercase tracking-[0.18em] text-navy">
-                  Ask about {current.title.toLowerCase()} →
-                </a>
-              </div>
-            </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+
+        {/* Skills: plain grouped labels, no levels or percentages */}
+        <div className="mt-20 lg:mt-28">
+          <Reveal className="flex flex-col gap-2 border-b border-ivory/15 pb-5 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="eyebrow text-clay-soft">The skills behind it</h3>
+            <p className="text-sm text-ivory/60">Most of my design work is made in Canva. My web skills are basic.</p>
+          </Reveal>
+          <div className="grid gap-x-8 gap-y-8 pt-8 lg:grid-cols-3">
+            {skillGroups.map((g, i) => (
+              <Reveal key={g.title} delay={i * 0.08}>
+                <p className="display text-3xl italic text-clay-soft sm:text-4xl">{g.title}</p>
+                <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ivory/80">{g.skills.join(" · ")}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mt-14 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md text-sm text-muted">
-            Not sure what you need? Send a photo of your shop or product and a line about what you
-            want people to know — I&apos;ll suggest the simplest piece that works.
+        <Reveal className="mt-16 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-sm leading-relaxed text-ivory/60">
+            Not sure which of these you need? Tell me what you want people to know and where they will
+            see it.
           </p>
-          <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            Message on WhatsApp <ArrowUpRight size={14} aria-hidden />
-          </a>
-        </motion.div>
+          <Link href="/#contact" className="btn-line-light self-start">
+            Start a conversation <ArrowUpRight size={14} aria-hidden />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

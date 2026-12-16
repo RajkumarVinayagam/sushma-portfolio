@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #062b63;
-  --color-navy-deep: #041c42;
-  --color-ink: #101318;
-  --color-blue: #3b9fef;
-  --color-blue-soft: #eaf4ff;
-  --color-sky: #9fd0fa;
-  --color-paper: #f7f8fa;
-  --color-paper-2: #eef1f5;
-  --color-line: #d9dfe8;
-  --color-accent: #3b9fef;
-  --color-muted: #5b6472;
+  /* Warm editorial palette */
+  --color-ivory: #f6f3ed;
+  --color-beige: #e9e3d9;
+  --color-sand: #ddd5c8;
+  --color-ink: #22211f;
+  --color-ink-soft: #33312e;
+  --color-clay: #a76d55;
+  /* Darker terracotta for small text on ivory (passes WCAG AA) */
+  --color-clay-deep: #8a543e;
+  --color-clay-soft: #d9b9a8;
+  /* Secondary text. Slightly deeper than #77736D so body copy passes AA on ivory. */
+  --color-stone: #6b6761;
+  --color-line: #d6cfc3;
 
-  --font-display: var(--font-fraunces), "Georgia", serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -34,104 +36,102 @@ body {
 }
 
 ::selection {
-  background: var(--color-navy);
+  background: var(--color-clay);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-clay);
+  outline-offset: 4px;
 }
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16;
   }
-  /* Small uppercase editorial label */
-  .label,
-  .label-blue {
-    @apply text-[11px] font-semibold uppercase tracking-[0.22em];
+
+  /* Small uppercase metadata */
+  .eyebrow,
+  .eyebrow-clay,
+  .eyebrow-light {
+    @apply text-[11px] font-medium uppercase leading-relaxed tracking-[0.22em];
   }
-  .label {
-    @apply text-muted;
+  .eyebrow {
+    @apply text-stone;
   }
-  .label-blue {
-    @apply text-blue;
+  .eyebrow-clay {
+    @apply text-clay-deep;
   }
+  .eyebrow-light {
+    @apply text-ivory/60;
+  }
+
+  /* Editorial serif */
   .display {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 144, "SOFT" 20;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+
+  /* Section headline scale */
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 400;
     letter-spacing: -0.025em;
     line-height: 0.95;
+    font-size: clamp(2.6rem, 7vw, 6.5rem);
   }
-  .btn,
-  .btn-primary,
-  .btn-outline,
-  .btn-light {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300;
+
+  .btn-dark,
+  .btn-line,
+  .btn-ivory,
+  .btn-line-light {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-500;
   }
-  .btn-primary {
-    @apply bg-navy text-white hover:bg-blue;
+  .btn-dark {
+    @apply bg-ink text-ivory hover:bg-clay-deep;
   }
-  .btn-outline {
-    @apply border border-navy/30 text-navy hover:border-navy hover:bg-navy hover:text-white;
+  .btn-line {
+    @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-ivory;
   }
-  .btn-light {
-    @apply bg-white text-navy hover:bg-blue hover:text-white;
+  .btn-ivory {
+    @apply bg-ivory text-ink hover:bg-clay-soft;
   }
+  .btn-line-light {
+    @apply border border-ivory/35 text-ivory hover:bg-ivory hover:text-ink;
+  }
+
   .link-underline {
     @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100;
   }
+  /* Underline that is visible by default and redraws on hover */
+  .link-line {
+    @apply relative inline-block after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-50;
+  }
+
+  /* Paper sheet shadow used by the CSS mockups */
   .sheet {
     box-shadow:
-      0 0 0 1px rgba(6, 43, 99, 0.06),
-      0 10px 24px -14px rgba(6, 43, 99, 0.35);
-  }
-  .outline-text {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--color-navy);
+      0 0 0 1px rgba(34, 33, 31, 0.05),
+      0 14px 30px -18px rgba(34, 33, 31, 0.4);
   }
 }
 
-/* Marquee — pure CSS, pauses for reduced motion. */
-.marquee-track {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-.marquee-track.reverse {
-  animation-direction: reverse;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
+@keyframes spin-slow {
   to {
-    transform: translateX(-50%);
+    transform: rotate(360deg);
   }
 }
-
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-.float-slow {
-  animation: float-y 7s ease-in-out infinite;
-}
-.float-fast {
-  animation: float-y 5s ease-in-out infinite;
+.spin-slow {
+  animation: spin-slow 28s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track,
-  .float-slow,
-  .float-fast {
+  .spin-slow {
     animation: none;
   }
 }

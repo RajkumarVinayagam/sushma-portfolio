@@ -1,107 +1,54 @@
 "use client";
 
-import { AnimatePresence, motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { processStages } from "@/data/skills";
-import { easeOut, fadeUp, viewportOnce } from "@/lib/motion";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef } from "react";
+import { processSteps } from "@/data/skills";
+import { Reveal, RevealLines } from "./Reveal";
 
-/** "From idea to design" — a scroll-driven stage list with a sticky, changing headline. */
+/** Creative process: a timeline whose line is drawn as the section scrolls through view. */
 export default function Process() {
-  const [active, setActive] = useState(0);
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 55%"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
 
   return (
-    <section id="process" className="bg-white py-24 sm:py-36" aria-labelledby="process-heading">
+    <section id="process" className="bg-beige py-28 sm:py-36 lg:py-44" aria-labelledby="process-heading">
       <div className="container-x">
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce}>
-          <p className="label-blue">How a piece comes together</p>
-          <h2 id="process-heading" className="display mt-5 text-[clamp(2.4rem,6vw,5.5rem)] font-medium text-navy">
-            From idea <span className="italic text-blue">to design.</span>
-          </h2>
-        </motion.div>
-
-        <div className="mt-16 grid gap-12 lg:grid-cols-12">
-          {/* Sticky current stage */}
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="sticky top-32">
-              <p className="label">Stage {String(active + 1).padStart(2, "0")} / 05</p>
-              <div className="relative mt-4 h-[1.1em] overflow-hidden text-[clamp(4rem,8vw,8rem)]">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={processStages[active].word}
-                    initial={{ y: "100%", opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: "-100%", opacity: 0 }}
-                    transition={{ duration: 0.5, ease: easeOut }}
-                    className="display absolute inset-0 font-semibold uppercase leading-none tracking-[-0.04em] text-navy"
-                  >
-                    {processStages[active].word}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-              <div className="mt-8 flex gap-1.5">
-                {processStages.map((s, i) => (
-                  <span key={s.word} className={`h-1 flex-1 transition-colors duration-500 ${i <= active ? "bg-blue" : "bg-navy/10"}`} />
-                ))}
-              </div>
-            </div>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-9">
+            <Reveal>
+              <p className="eyebrow-clay">(03) Creative process</p>
+            </Reveal>
+            <h2 id="process-heading" className="h-section mt-6">
+              <RevealLines lines={["From an idea", <span key="a" className="italic text-clay">to an experience.</span>]} />
+            </h2>
           </div>
-
-          {/* Stages */}
-          <ol className="relative border-l border-navy/15 lg:col-span-7">
-            {processStages.map((s, i) => (
-              <Stage key={s.word} index={i} word={s.word} text={s.text} onActive={() => setActive(i)} active={i === active} />
-            ))}
-          </ol>
+          <Reveal delay={0.1} className="lg:col-span-3 lg:pb-3">
+            <p className="text-base leading-relaxed text-ink/75">
+              Five steps I follow on every project, whether it is a single poster or a full set.
+            </p>
+          </Reveal>
         </div>
+
+        <ol ref={ref} className="relative mt-16 grid gap-y-12 pl-8 lg:mt-24 lg:grid-cols-5 lg:gap-x-8 lg:pl-0 lg:pt-10">
+          {/* Timeline track: vertical on small screens, horizontal on large */}
+          <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-ink/15 lg:bottom-auto lg:right-0 lg:h-px lg:w-auto" />
+          <motion.span aria-hidden style={{ scaleY: progress }} className="absolute bottom-0 left-0 top-0 w-px origin-top bg-clay lg:hidden" />
+          <motion.span aria-hidden style={{ scaleX: progress }} className="absolute left-0 right-0 top-0 hidden h-px origin-left bg-clay lg:block" />
+
+          {processSteps.map((s, i) => (
+            <li key={s.title} className="relative">
+              <span aria-hidden className="absolute -left-8 top-3 h-[9px] w-[9px] -translate-x-1/2 rounded-full bg-clay lg:-top-10 lg:left-0 lg:-translate-y-1/2 lg:translate-x-0" />
+              <Reveal delay={i * 0.08}>
+                <p className="display text-[clamp(4rem,7vw,7rem)] leading-none text-ink/20">0{i + 1}</p>
+                <h3 className="display mt-3 text-[clamp(1.9rem,2.6vw,2.6rem)]">{s.title}</h3>
+                <p className="mt-3 text-[15px] font-medium leading-snug text-ink">{s.summary}</p>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone">{s.text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
-  );
-}
-
-function Stage({
-  index,
-  word,
-  text,
-  active,
-  onActive,
-}: {
-  index: number;
-  word: string;
-  text: string;
-  active: boolean;
-  onActive: () => void;
-}) {
-  const ref = useRef<HTMLLIElement>(null);
-  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
-  if (inView && !active) onActive();
-
-  return (
-    <motion.li
-      ref={ref}
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewportOnce}
-      className="relative py-10 pl-10 sm:py-14 sm:pl-14"
-    >
-      <span
-        aria-hidden
-        className={`absolute -left-[5px] top-[3.1rem] h-[9px] w-[9px] rounded-full transition-colors duration-500 sm:top-[4.1rem] ${
-          active ? "bg-blue" : "bg-navy/25"
-        }`}
-      />
-      <div className="flex items-baseline gap-4">
-        <span className={`label transition-colors ${active ? "text-blue" : ""}`}>0{index + 1}</span>
-        <h3 className={`display text-[clamp(2rem,4vw,3.4rem)] font-medium uppercase tracking-tight transition-colors duration-500 ${active ? "text-navy" : "text-navy/45"}`}>
-          {word}
-        </h3>
-      </div>
-      <p className={`mt-3 max-w-md text-base leading-relaxed transition-colors duration-500 ${active ? "text-ink/80" : "text-muted/70"}`}>{text}</p>
-      {index < processStages.length - 1 && (
-        <span aria-hidden className="mt-6 block text-blue">
-          ↓
-        </span>
-      )}
-    </motion.li>
   );
 }

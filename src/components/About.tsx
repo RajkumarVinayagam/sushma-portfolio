@@ -1,78 +1,98 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Download } from "lucide-react";
+import Image from "next/image";
 import { site } from "@/data/site";
-import { fadeUp, viewportOnce } from "@/lib/motion";
+import { MaskReveal, Reveal, RevealLines } from "./Reveal";
 
 const facts = [
-  { k: "Studying", v: `${site.degree}` },
-  { k: "At", v: site.university },
-  { k: "Graduating", v: site.graduation },
+  { k: "Education", v: `${site.degree}, ${site.university}` },
+  { k: "Graduating", v: `${site.graduation} (expected)` },
   { k: "Based in", v: site.location },
-  { k: "Languages", v: site.languages.join(" · ") },
+  { k: "Languages", v: site.languages.join(", ") },
+  { k: "Interests", v: site.interests.join(", ") },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="bg-white py-24 sm:py-36" aria-labelledby="about-heading">
-      <div className="container-x grid gap-14 lg:grid-cols-12">
-        {/* Typographic profile block */}
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="lg:col-span-5">
-          <div className="relative overflow-hidden bg-navy p-8 text-white sm:p-10">
-            <span aria-hidden className="display absolute -bottom-6 -right-4 text-[9rem] font-semibold leading-none text-white/[0.06] sm:text-[12rem]">
-              S
-            </span>
-            <p className="label text-sky">Profile</p>
-            <h2 id="about-heading" className="display mt-4 text-5xl font-medium sm:text-6xl">
-              {site.name}
-            </h2>
-            <p className="mt-2 text-sm text-white/70">{site.role}</p>
-            <dl className="mt-10 divide-y divide-white/15 border-y border-white/15">
+    <section id="about" className="py-28 sm:py-36 lg:py-44" aria-labelledby="about-heading">
+      <div className="container-x grid gap-x-8 gap-y-14 lg:grid-cols-12">
+        {/* Left: personal visual */}
+        <div className="lg:col-span-5">
+          <MaskReveal className="relative aspect-[4/5] w-full bg-beige">
+            {site.portrait ? (
+              <Image src={site.portrait} alt={`Portrait of ${site.name}`} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            ) : (
+              // No portrait supplied: a typographic composition stands in. No photo is ever faked.
+              <div className="absolute inset-0 flex flex-col justify-between p-7 sm:p-10" aria-hidden="true">
+                <div className="flex items-start justify-between">
+                  <span className="eyebrow">Sushma — Profile</span>
+                  <span className="h-10 w-10 rounded-full bg-clay sm:h-14 sm:w-14" />
+                </div>
+                <p className="display text-[clamp(3.4rem,11vw,7.5rem)] leading-[0.86] text-ink">
+                  Read.
+                  <br />
+                  <span className="italic text-clay">Write.</span>
+                  <br />
+                  Design.
+                </p>
+                <div className="flex items-end justify-between border-t border-ink/20 pt-4">
+                  <span className="eyebrow">In that order</span>
+                  <span className="display text-3xl italic text-ink/40">S.</span>
+                </div>
+              </div>
+            )}
+          </MaskReveal>
+          <Reveal delay={0.1} className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="eyebrow">{site.location}</p>
+            <p className="eyebrow">11.93° N · 79.83° E</p>
+          </Reveal>
+        </div>
+
+        {/* Right: introduction */}
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
+          <Reveal>
+            <p className="eyebrow-clay">(01) About</p>
+          </Reveal>
+          <h2 id="about-heading" className="h-section mt-6">
+            <RevealLines lines={["A little", <span key="a" className="italic text-clay">about me.</span>]} />
+          </h2>
+
+          <Reveal delay={0.1} className="mt-10">
+            <p className="display text-[clamp(1.5rem,2.4vw,2.1rem)] leading-[1.2] text-ink">
+              I came to design through language. I study English at Pondicherry University, and most of
+              that is reading, writing and working out why one sentence lands and another does not.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.15} className="mt-8 space-y-5 text-base leading-relaxed text-ink/75 sm:text-[17px]">
+            <p>
+              The same questions followed me when I started making posters, presentations and social
+              media posts. What does the reader need first? What can be taken away? Where should the
+              eye go next? Storytelling, content development and layout turned out to be one skill
+              seen from different sides.
+            </p>
+            <p>
+              I&apos;m at the beginning of my career. The work on this site is a set of briefs I gave
+              myself to practise, and I&apos;m looking for internships, small projects and
+              collaborations in content, social media and communication design where I can keep
+              learning by doing.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <dl className="mt-12 border-t border-ink/15">
               {facts.map((f) => (
-                <div key={f.k} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3 text-sm">
-                  <dt className="text-white/50">{f.k}</dt>
-                  <dd className="font-medium">{f.v}</dd>
+                <div key={f.k} className="grid grid-cols-[7rem_1fr] gap-4 border-b border-ink/15 py-4 sm:grid-cols-[10rem_1fr]">
+                  <dt className="eyebrow pt-0.5">{f.k}</dt>
+                  <dd className="text-[15px] leading-relaxed text-ink">{f.v}</dd>
                 </div>
               ))}
             </dl>
-            <a href={site.resumeUrl} download className="link-underline relative mt-8 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-white">
-              <Download size={14} aria-hidden /> Download resume
-            </a>
-          </div>
-        </motion.div>
-
-        <div className="lg:col-span-7 lg:pl-6">
-          <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="visible" viewport={viewportOnce} className="display text-[clamp(1.6rem,3vw,2.6rem)] leading-snug text-navy">
-            A second-year English student who would rather design the pamphlet than just proofread
-            it.
-          </motion.p>
-          <motion.div variants={fadeUp} custom={2} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mt-8 space-y-5 text-lg leading-relaxed text-ink/80">
-            <p>
-              I&apos;m studying BA.B.Ed English at Pondicherry University, where most of my time goes
-              into communication, writing and understanding how people read. Alongside that I make
-              things: posters, presentations and social creatives in Canva, written pieces for
-              academic and personal projects, and simple web pages built while learning how layout
-              and content fit together.
-            </p>
-            <p>
-              I&apos;m looking for internships and small projects in content, social media and
-              creative communication — the kind of work where a clear message and a good-looking
-              piece are the same job.
-            </p>
-          </motion.div>
-
-          <motion.div variants={fadeUp} custom={3} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mt-12">
-            <p className="label">Interests</p>
-            <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-              {site.interests.map((i, idx) => (
-                <li key={i} className="display text-2xl text-navy sm:text-3xl">
-                  <span className="mr-2 font-sans text-[10px] tracking-[0.2em] text-blue align-middle">0{idx + 1}</span>
-                  {i}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+            {site.resumeUrl && (
+              <a href={site.resumeUrl} download className="btn-line mt-8">
+                <Download size={14} aria-hidden /> Download resume
+              </a>
+            )}
+          </Reveal>
         </div>
       </div>
     </section>

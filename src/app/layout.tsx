@@ -1,42 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const title = "Sushma — Creative Communication & Digital Content Designer";
-const description =
-  "Creative communication, content and visual design for small businesses, creators and growing brands.";
+const title = "Sushma — Creative Communication & Visual Storytelling";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title,
-  description,
+  title: { default: title, template: "%s — Sushma" },
+  description: site.description,
   keywords: [
     "Sushma",
-    "content designer Pondicherry",
-    "pamphlet design",
-    "social media creatives",
-    "Canva designer",
-    "catalogue design",
+    "creative portfolio",
+    "visual storytelling",
     "content writing",
+    "social media design",
+    "print design",
+    "Pondicherry",
   ],
   openGraph: {
     title,
-    description,
+    description: site.description,
     url: site.url,
     siteName: "Sushma — Portfolio",
     locale: "en_IN",
@@ -45,23 +44,29 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title,
-    description,
+    description: site.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1f3f",
+  themeColor: "#f6f3ed",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable} h-full`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${instrument.variable} ${dmSans.variable} h-full`}>
       <body className="flex min-h-full flex-col">
-        {/* reducedMotion="user" makes every Framer Motion transform/layout animation
-            respect prefers-reduced-motion automatically; opacity fades still run. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory"
+        >
+          Skip to content
+        </a>
+        {/* reducedMotion="user" makes Framer Motion transform animations respect
+            prefers-reduced-motion automatically; opacity fades still run. */}
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>

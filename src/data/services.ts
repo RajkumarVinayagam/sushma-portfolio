@@ -1,78 +1,39 @@
-import type { MockupVariant } from "./projects";
-
 export type Service = {
   number: string;
   title: string;
+  /** Second word group, set in italic for typographic contrast. */
+  accent: string;
   description: string;
   items: string[];
-  /** Mockup shown in the preview panel when the row is hovered/focused. */
-  preview: MockupVariant;
-  business: string;
 };
 
 export const services: Service[] = [
   {
     number: "01",
-    title: "Print",
-    description: "Things people hold, pin up and hand out — designed to be read in seconds.",
-    items: ["Pamphlets", "Flyers", "Posters", "Catalogues", "Menus", "Banners"],
-    preview: "poster",
-    business: "Local Bakery",
+    title: "Graphic &",
+    accent: "Print Design",
+    description: "Printed pieces that are read quickly: in a window, on a counter or in the hand.",
+    items: ["Posters", "Brochures", "Pamphlets", "Menus", "Catalogues", "Banners"],
   },
   {
     number: "02",
-    title: "Social",
-    description: "Creatives that fit the feed, stop the scroll and stay on-brand week after week.",
-    items: ["Instagram", "Stories", "WhatsApp", "Promotions", "Campaign creatives"],
-    preview: "phone",
-    business: "Urban Boutique",
+    title: "Social Media",
+    accent: "Design",
+    description: "Posts and templates that keep a feed consistent from one week to the next.",
+    items: ["Instagram creatives", "Promotional posts", "Stories", "Campaign creatives", "WhatsApp creatives"],
   },
   {
     number: "03",
-    title: "Content",
-    description: "Words that explain, persuade and sound like the person behind the business.",
-    items: ["Captions", "Copy", "Product descriptions", "Creative writing"],
-    preview: "editorial",
-    business: "Studio 27",
+    title: "Content &",
+    accent: "Communication",
+    description: "The words behind the design, written for the people who will read them.",
+    items: ["Creative writing", "Caption writing", "Content development", "Copywriting fundamentals", "Brand communication"],
   },
   {
     number: "04",
     title: "Digital",
-    description: "Simple digital materials that look considered — from a deck to a one-page site.",
-    items: ["Presentations", "Landing pages", "Digital communication"],
-    preview: "web",
-    business: "Neighbourhood Cafe",
-  },
-];
-
-export type BusinessExample = {
-  business: string;
-  kind: string;
-  needs: string[];
-  preview: MockupVariant;
-  palette: { bg: string; ink: string; accent: string };
-};
-
-export const businessExamples: BusinessExample[] = [
-  {
-    business: "Local Bakery",
-    kind: "Home-grown food business",
-    needs: ["Menu", "Offer poster", "Instagram post", "WhatsApp creative"],
-    preview: "menu",
-    palette: { bg: "#F3EDE3", ink: "#1E1B16", accent: "#B8451D" },
-  },
-  {
-    business: "Urban Boutique",
-    kind: "Small clothing store",
-    needs: ["Product catalogue", "Festival banner", "Instagram campaign"],
-    preview: "catalogue",
-    palette: { bg: "#EEF1F5", ink: "#062B63", accent: "#3B9FEF" },
-  },
-  {
-    business: "Neighbourhood Cafe",
-    kind: "New cafe opening soon",
-    needs: ["Menu", "Promotional poster", "Social media launch"],
-    preview: "phone",
-    palette: { bg: "#062B63", ink: "#FFFFFF", accent: "#9FD0FA" },
+    accent: "Design",
+    description: "Presentations and simple pages. My website work is at a basic level and still developing.",
+    items: ["Presentations", "Digital content", "Basic landing pages", "Visual communication"],
   },
 ];
