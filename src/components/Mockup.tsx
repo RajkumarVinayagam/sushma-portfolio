@@ -13,7 +13,7 @@ type Props = {
  * Replace any of them with exported artwork by setting `image` / `images` in data/projects.ts.
  *
  * Sizing: the frame is a size container. A <Sheet> takes its width from the frame
- * (`min(cqw, cqh)`), then becomes a container itself, so everything inside is set in `cqw`
+ * (`min(cqw, cqh)`), then lays its content out at a fixed 600px and scales it, so everything inside is set in `cqw` of that 600px
  * and scales with the sheet in any frame, from a phone card to a 21:9 cover.
  */
 export default function Mockup({ variant, palette, className = "" }: Props) {
@@ -49,13 +49,24 @@ type SheetProps = {
   children: ReactNode;
 };
 
+/** Width every sheet is drawn at before it is scaled to fit its frame. */
+const BASE = 600;
+
 function Sheet({ r, w, h, className = "", children }: SheetProps) {
   return (
     <div
       className={`sheet relative shrink-0 overflow-hidden transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [container-type:inline-size] ${className}`}
       style={{ width: `min(${w}cqw, ${(h * r).toFixed(2)}cqh)`, aspectRatio: String(r) }}
     >
-      {children}
+      {/* The piece is laid out at a fixed 600px width and scaled down as a whole. Setting the
+          type directly in container units made small frames hit the browser's minimum font
+          size, which pushed the last lines off the sheet. tan(atan2(a, b)) is a / b. */}
+      <div
+        className="absolute left-0 top-0 origin-top-left [container-type:inline-size]"
+        style={{ width: BASE, height: Math.round(BASE / r), transform: `scale(tan(atan2(100cqw, ${BASE}px)))` }}
+      >
+        {children}
+      </div>
     </div>
   );
 }
@@ -558,13 +569,19 @@ const art: Record<MockupVariant, ReactNode> = {
         { q: "White space is a pause.", cls: `${accentBg} right-0 top-[32.5%] rotate-[2deg]`, n: "02" },
         { q: "Hierarchy is emphasis you can see.", cls: `${paper} bottom-0 left-0 -rotate-[1.5deg]`, n: "03" },
       ].map((c) => (
-        <div key={c.n} className={`sheet absolute flex aspect-square w-[47%] flex-col justify-between p-[5%] transition-transform duration-700 [container-type:inline-size] group-hover:rotate-0 ${c.cls}`}>
-          <div className={`flex justify-between text-[4cqw] ${caps} opacity-75`}>
-            <span>Words that show</span>
-            <span>{c.n} / 03</span>
+        <div key={c.n} className={`sheet absolute aspect-square w-[47%] overflow-hidden transition-transform duration-700 [container-type:inline-size] group-hover:rotate-0 ${c.cls}`}>
+          {/* Laid out at 300px and scaled to the card, for the same reason as <Sheet>. */}
+          <div
+            className="absolute left-0 top-0 flex h-[300px] w-[300px] origin-top-left flex-col justify-between p-[15px] [container-type:inline-size]"
+            style={{ transform: "scale(tan(atan2(100cqw, 300px)))" }}
+          >
+            <div className={`flex justify-between text-[4cqw] ${caps} opacity-75`}>
+              <span>Words that show</span>
+              <span>{c.n} / 03</span>
+            </div>
+            <p className="display text-[15cqw] italic leading-[0.98]">“{c.q}”</p>
+            <p className={`text-[4cqw] ${caps} opacity-75`}>From the essay</p>
           </div>
-          <p className="display text-[15cqw] italic leading-[0.98]">“{c.q}”</p>
-          <p className={`text-[4cqw] ${caps} opacity-75`}>From the essay</p>
         </div>
       ))}
     </div>

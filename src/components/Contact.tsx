@@ -2,72 +2,86 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { mailtoLink, site, telLink, whatsappLink } from "@/data/site";
 import { Reveal, RevealLines } from "./Reveal";
 
-export default function Contact() {
-  return (
-    <section id="contact" className="relative overflow-hidden bg-ink pb-24 pt-28 text-ivory sm:pt-36 lg:pb-32 lg:pt-44" aria-labelledby="contact-heading">
-      {/* Closing composition: the hero's arch and disc return, inverted */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-[18%] bottom-0 h-[72%] w-[62%] rounded-t-full bg-ivory/[0.045] sm:-right-[8%] sm:w-[42%]" />
-      <div aria-hidden="true" className="pointer-events-none absolute right-[6%] top-[14%] h-20 w-20 rounded-full bg-clay sm:h-28 sm:w-28 lg:right-[14%] lg:h-36 lg:w-36" />
+const row = "group flex items-center justify-between gap-6 border-b border-ink/10 px-5 py-5 last:border-b-0 sm:px-7";
+const value = "block break-all text-[clamp(1.15rem,1.9vw,1.6rem)] font-medium leading-tight tracking-[-0.03em]";
+const disc = "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink/[0.06] text-ink transition-[background-color,color,transform] duration-300 group-hover:rotate-45 group-hover:bg-ink group-hover:text-ivory";
 
-      <div className="container-x relative">
+export default function Contact() {
+  const links = [
+    { k: "Email", v: site.email, href: mailtoLink, external: false },
+    { k: "Phone", v: site.phoneDisplay, href: telLink, external: false },
+    ...(site.instagram ? [{ k: "Instagram", v: site.instagram.replace(/^https?:\/\/(www\.)?/, ""), href: site.instagram as string, external: true }] : []),
+  ];
+
+  return (
+    <section id="contact" className="relative z-10 -mt-10 rounded-t-[32px] bg-ivory py-24 sm:rounded-t-[40px] sm:py-32 lg:py-40" aria-labelledby="contact-heading">
+      <div className="container-x">
         <Reveal>
-          <p className="eyebrow text-clay-soft">(05) Contact</p>
+          <p className="eyebrow-clay">(05) Contact</p>
         </Reveal>
-        <h2 id="contact-heading" className="display mt-8 text-[clamp(2.9rem,9vw,9rem)] leading-[0.92]">
-          <RevealLines lines={["Have something", "in mind?"]} />
-          <RevealLines delay={0.2} lineClassName="italic text-clay-soft" lines={["Let’s make it", "meaningful."]} />
+        <h2 id="contact-heading" className="headline mt-6 text-[clamp(2.5rem,7.6vw,7.2rem)]">
+          <RevealLines
+            lines={[
+              <span key="l">
+                Have something <br className="sm:hidden" />
+                in mind?
+              </span>,
+            ]}
+          />
+          <RevealLines
+            delay={0.1}
+            lineClassName="text-ink/50"
+            lines={[
+              <span key="l">
+                Let’s make it <br className="sm:hidden" />
+                <em className="serif text-clay">meaningful.</em>
+              </span>,
+            ]}
+          />
         </h2>
 
-        <div className="mt-14 grid gap-x-8 gap-y-12 lg:mt-20 lg:grid-cols-12">
+        <div className="mt-12 grid gap-x-8 gap-y-10 lg:mt-16 lg:grid-cols-12 lg:items-start">
           <Reveal className="lg:col-span-5">
-            <p className="max-w-md text-lg leading-relaxed text-ivory/75">
+            <p className="max-w-md text-[17px] leading-relaxed text-ink/75 sm:text-lg">
               Whether you are a recruiter, an agency, a small business or someone with an idea for a
-              collaboration, I&apos;d be glad to hear from you.
+              collaboration, I&apos;d be glad to hear from you. A line or two about what you need is
+              enough to start.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={mailtoLink} className="btn-ivory">
-                <Mail size={15} aria-hidden /> Email me
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              <a href={mailtoLink} className="btn-dark">
+                Email me
+                <span className="btn-dot">
+                  <Mail size={15} aria-hidden />
+                </span>
               </a>
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-line-light">
-                WhatsApp <ArrowUpRight size={14} aria-hidden />
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-line">
+                WhatsApp
+                <span className="btn-dot turn">
+                  <ArrowUpRight size={15} aria-hidden />
+                </span>
               </a>
             </div>
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-            <address className="not-italic">
-              <dl className="border-t border-ivory/20">
-                <div className="grid gap-1 border-b border-ivory/20 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-4">
-                  <dt className="eyebrow-light">Email</dt>
-                  <dd>
-                    <a href={mailtoLink} className="link-underline display break-all text-[clamp(1.4rem,2.6vw,2.2rem)]">
-                      {site.email}
-                    </a>
-                  </dd>
-                </div>
-                <div className="grid gap-1 border-b border-ivory/20 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-4">
-                  <dt className="eyebrow-light">Phone</dt>
-                  <dd>
-                    <a href={telLink} className="link-underline display text-[clamp(1.4rem,2.6vw,2.2rem)]">
-                      {site.phoneDisplay}
-                    </a>
-                  </dd>
-                </div>
-                {site.instagram && (
-                  <div className="grid gap-1 border-b border-ivory/20 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-4">
-                    <dt className="eyebrow-light">Instagram</dt>
-                    <dd>
-                      <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="link-underline display text-[clamp(1.4rem,2.6vw,2.2rem)]">
-                        {site.instagram.replace(/^https?:\/\/(www\.)?/, "")}
-                      </a>
-                    </dd>
-                  </div>
-                )}
-                <div className="grid gap-1 border-b border-ivory/20 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-4">
-                  <dt className="eyebrow-light">Location</dt>
-                  <dd className="display text-[clamp(1.4rem,2.6vw,2.2rem)]">{site.location}</dd>
-                </div>
-              </dl>
+            <address className="overflow-hidden rounded-[28px] border border-ink/[0.08] bg-card not-italic">
+              {links.map((l) => (
+                <a key={l.k} href={l.href} className={row} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <span>
+                    <span className="eyebrow block">{l.k}</span>
+                    <span className={`${value} mt-1.5`}>{l.v}</span>
+                  </span>
+                  <span className={disc}>
+                    <ArrowUpRight size={16} aria-hidden />
+                  </span>
+                </a>
+              ))}
+              <div className={row}>
+                <span>
+                  <span className="eyebrow block">Location</span>
+                  <span className={`${value} mt-1.5`}>{site.location}</span>
+                </span>
+              </div>
             </address>
           </Reveal>
         </div>

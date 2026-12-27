@@ -20,12 +20,12 @@ Live: https://sushma-portfolio-one.vercel.app
 
 | Section | Component | Content source |
 | --- | --- | --- |
-| Navigation (active-section indicator, mobile menu) | `Navbar.tsx` | `src/data/site.ts` (navLinks) |
-| Hero | `Hero.tsx` | `src/data/site.ts` (eyebrow, intro) |
-| About (includes education) | `About.tsx` | inline copy, `src/data/site.ts` |
-| Selected work (editorial gallery) | `Work.tsx` | `src/data/projects.ts` |
+| Navigation (floating pill, sliding active indicator, mobile menu) | `Navbar.tsx` | `src/data/site.ts` (navLinks) |
+| Hero with a draggable curved wall of concept pieces | `Hero.tsx`, `ArcCarousel.tsx` | `src/data/site.ts` (eyebrow, intro), `src/data/projects.ts` |
+| About (scroll-filled statement, fact cards incl. education) | `About.tsx`, `WordFill.tsx` | inline copy, `src/data/site.ts` |
+| Selected work (bento cards) | `Work.tsx` | `src/data/projects.ts` |
 | Creative process (5 steps) | `Process.tsx` | `src/data/skills.ts` (processSteps) |
-| Services (4 categories) with a compact skills strip | `Services.tsx` | `src/data/services.ts`, `src/data/skills.ts` (skillGroups) |
+| Services (5 categories) with a compact skills strip | `Services.tsx` | `src/data/services.ts`, `src/data/skills.ts` (skillGroups) |
 | Contact | `Contact.tsx` | `src/data/site.ts` |
 | Footer (back to top) | `Footer.tsx` | `src/data/site.ts` |
 
@@ -37,16 +37,21 @@ Live: https://sushma-portfolio-one.vercel.app
 | Project visual (real image, or concept artwork drawn in code) | `src/components/ProjectVisual.tsx`, `Mockup.tsx` |
 | Case-study gallery and lightbox | `src/components/CaseVisuals.tsx` |
 | Page fade transition | `src/app/template.tsx` |
-| Design tokens (colours, type, buttons) | `src/app/globals.css` |
+| Design tokens (colours, type, buttons, chips) | `src/app/globals.css` |
 | SEO: metadata, OG image, sitemap, robots | `src/app/layout.tsx`, `opengraph-image.tsx`, `sitemap.ts`, `robots.ts` |
 
 ### Design system
 
-- Colours: ivory `#F6F3ED`, beige `#E9E3D9`, charcoal `#22211F`, terracotta `#A76D55`.
-  Secondary text is `#6B6761` and small terracotta text is `#8A543E`; both are slightly
-  darker than the starting values so they pass WCAG AA on ivory.
-- Type: Instrument Serif (headlines) and DM Sans (body, navigation, metadata), loaded with
-  `next/font`.
+- Colours: cream paper `#F4F0E8`, card `#FFFDF9`, panel `#E9E3D7`, warm ink `#14110F` and one
+  terracotta accent, `#A8472A`. Small accent text uses `#8F3A20` and secondary text `#686159`
+  so both pass WCAG AA on paper; on ink the accent is `#E8A585`. Token names in `globals.css` are
+  `ivory`, `card`, `beige`, `ink`, `clay`, `clay-deep`, `clay-soft`, `stone`.
+- Type: Instrument Serif for headlines, with its italic for one or two accent words, and
+  Hanken Grotesk for body, navigation and buttons. Both load with `next/font`.
+- Shape: pill buttons with an icon disc, 24 to 28px card radii, 32 to 40px section and panel
+  radii. Sections overlap the one before as rounded sheets.
+- Classes: `.headline`, `.h-section`, `.serif`, `.eyebrow`, `.btn-dark` / `.btn-line` /
+  `.btn-ivory` / `.btn-line-light` with `.btn-dot`, `.chip` / `.chip-light`.
 
 ## 2. Installation
 

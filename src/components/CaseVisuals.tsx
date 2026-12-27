@@ -30,7 +30,7 @@ export default function CaseVisuals({ project }: { project: Project }) {
 
   const tile = (item: Item, index: number, ratio: string, sizes: string) => (
     <figure>
-      <MaskReveal className={`relative w-full ${ratio}`}>
+      <MaskReveal className={`relative w-full rounded-[24px] ${ratio}`}>
         <button
           type="button"
           onClick={() => setOpen(index)}
@@ -40,7 +40,7 @@ export default function CaseVisuals({ project }: { project: Project }) {
           <span className="absolute inset-0 block transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
             <ProjectVisual project={project} variant={item.variant} image={item.image} sizes={sizes} />
           </span>
-          <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-ivory/90 text-ink opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-card text-ink opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
             <Expand size={15} aria-hidden />
           </span>
         </button>
@@ -56,8 +56,8 @@ export default function CaseVisuals({ project }: { project: Project }) {
 
   return (
     <>
-      <section className="container-x py-20 lg:py-28" aria-labelledby="final-heading">
-        <Reveal className="mb-10 flex items-baseline justify-between gap-6 border-t border-ink/15 pt-5">
+      <section className="container-x py-16 lg:py-24" aria-labelledby="final-heading">
+        <Reveal className="mb-8 flex items-baseline justify-between gap-6 border-t border-ink/12 pt-5">
           <h2 id="final-heading" className="eyebrow-clay">
             (07) Final designs
           </h2>
@@ -66,15 +66,15 @@ export default function CaseVisuals({ project }: { project: Project }) {
         {tile(first, 0, "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/9]", "100vw")}
       </section>
 
-      <section className="container-x pb-20 lg:pb-28" aria-labelledby="applications-heading">
-        <Reveal className="mb-10 border-t border-ink/15 pt-5">
+      <section className="container-x pb-16 lg:pb-24" aria-labelledby="applications-heading">
+        <Reveal className="mb-8 border-t border-ink/12 pt-5">
           <h2 id="applications-heading" className="eyebrow-clay">
             (08) Supporting applications
           </h2>
         </Reveal>
-        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-12">
+        <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
           {rest.map((item, i) => (
-            <div key={item.key} className={i % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-28"}>
+            <div key={item.key} className={i % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-20"}>
               {tile(item, i + 1, i % 2 === 0 ? "aspect-[4/3]" : "aspect-[4/5]", "(min-width: 1024px) 55vw, 100vw")}
             </div>
           ))}
@@ -82,11 +82,11 @@ export default function CaseVisuals({ project }: { project: Project }) {
 
         <Reveal className="mt-16 grid gap-x-8 gap-y-6 lg:mt-24 lg:grid-cols-12">
           <p className="eyebrow lg:col-span-4">What the set includes</p>
-          <ul className="border-t border-ink/15 lg:col-span-7 lg:col-start-6">
+          <ul className="border-t border-ink/12 lg:col-span-7 lg:col-start-6">
             {project.deliverables.map((d, i) => (
-              <li key={d} className="flex items-baseline gap-6 border-b border-ink/15 py-4">
+              <li key={d} className="flex items-baseline gap-6 border-b border-ink/12 py-4">
                 <span className="eyebrow w-5 shrink-0">0{i + 1}</span>
-                <span className="display text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight">{d}</span>
+                <span className="text-[clamp(1.25rem,2vw,1.7rem)] font-medium leading-tight tracking-[-0.03em]">{d}</span>
               </li>
             ))}
           </ul>
@@ -180,7 +180,7 @@ function Lightbox({
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.45, ease: easeOut }}
                 onClick={(e) => e.stopPropagation()}
-                className="group relative aspect-[4/5] w-full max-w-[min(100%,calc((100dvh-11rem)*0.8))] sm:aspect-[4/3] sm:max-w-[min(100%,calc((100dvh-11rem)*1.333))]"
+                className="group relative aspect-[4/5] w-full overflow-hidden rounded-[18px] max-w-[min(100%,calc((100dvh-11rem)*0.8))] sm:aspect-[4/3] sm:max-w-[min(100%,calc((100dvh-11rem)*1.333))]"
               >
                 <ProjectVisual project={project} variant={item.variant} image={item.image} sizes="100vw" />
               </motion.div>

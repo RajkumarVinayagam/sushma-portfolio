@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { easeOut, viewportOnce } from "@/lib/motion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type RevealProps = {
   children: ReactNode;
@@ -19,9 +20,9 @@ export function Reveal({ children, className = "", delay = 0, immediate = false 
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 24 }}
       {...(immediate ? { animate: target } : { whileInView: target, viewport: viewportOnce })}
-      transition={{ duration: 0.9, ease: easeOut, delay }}
+      transition={{ duration: 0.8, ease: easeOut, delay }}
     >
       {children}
     </motion.div>
@@ -30,7 +31,7 @@ export function Reveal({ children, className = "", delay = 0, immediate = false 
 
 /** Image mask: the visual is uncovered from the bottom while it settles from a slight zoom. */
 export function MaskReveal({ children, className = "", delay = 0, immediate = false }: RevealProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
   const shown = { clipPath: "inset(0% 0% 0% 0%)" };
   const inner = { scale: 1 };
@@ -67,19 +68,24 @@ export function RevealLines({ lines, className = "", lineClassName = "", delay =
   return (
     <span className={`block ${className}`}>
       {lines.map((line, i) => {
-        const target = { y: "0%" };
         return (
-          // Padding/negative margin keeps descenders and italics from being clipped by the mask.
-          <span key={i} className="-mb-[0.12em] block overflow-hidden pb-[0.12em] pr-[0.08em]">
+          // The mask (not the moving line) is what is watched: the line starts fully outside it,
+          // so it would never count as "in view" itself. Padding/negative margin keeps
+          // descenders and italics from being clipped.
+          <motion.span
+            key={i}
+            className="-mb-[0.14em] block overflow-hidden pb-[0.14em] pr-[0.08em]"
+            initial="hidden"
+            {...(immediate ? { animate: "shown" } : { whileInView: "shown", viewport: viewportOnce })}
+          >
             <motion.span
               className={`block ${lineClassName}`}
-              initial={{ y: "110%" }}
-              {...(immediate ? { animate: target } : { whileInView: target, viewport: viewportOnce })}
-              transition={{ duration: 1.1, ease: easeOut, delay: delay + i * 0.09 }}
+              variants={{ hidden: { y: "110%" }, shown: { y: "0%" } }}
+              transition={{ duration: 1, ease: easeOut, delay: delay + i * 0.09 }}
             >
               {line}
             </motion.span>
-          </span>
+          </motion.span>
         );
       })}
     </span>

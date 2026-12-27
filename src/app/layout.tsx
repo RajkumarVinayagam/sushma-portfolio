@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import { MotionConfig } from "framer-motion";
+import HashScrollFix from "@/components/HashScrollFix";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -12,8 +13,8 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
   display: "swap",
 });
@@ -50,24 +51,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3ed",
+  themeColor: "#f4f0e8",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${instrument.variable} ${dmSans.variable} h-full`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${instrument.variable} ${hanken.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory"
         >
           Skip to content
         </a>
         {/* reducedMotion="user" makes Framer Motion transform animations respect
             prefers-reduced-motion automatically; opacity fades still run. */}
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <HashScrollFix />
       </body>
     </html>
   );

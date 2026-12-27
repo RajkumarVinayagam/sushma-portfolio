@@ -15,12 +15,12 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Communication",
     note: "Where I started",
-    skills: ["Creative writing", "Content writing", "Research", "Storytelling", "Communication"],
+    skills: ["Creative writing", "Content writing", "Editing", "Research", "Storytelling"],
   },
   {
     title: "Digital",
     note: "What I work in",
-    skills: ["Canva", "Social media design", "Presentation design", "Basic website development"],
+    skills: ["Canva", "Social media design", "Presentation design", "Website development (simple sites)"],
   },
 ];
 

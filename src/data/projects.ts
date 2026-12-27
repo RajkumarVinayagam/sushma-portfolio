@@ -99,7 +99,7 @@ export const projects: Project[] = [
     gallery: ["bakery-pamphlet", "bakery-status", "bakery-tags"],
     palette: { bg: "#F3EDE3", ink: "#1E1B16", accent: "#B8451D" },
     overview:
-      "A small print-and-phone campaign announcing a weekend offer for a fictional neighbourhood bakery.",
+      "One weekend offer for a fictional neighbourhood bakery, designed for the shop window and for WhatsApp.",
     brief:
       "The bakery has regular customers and steady foot traffic, but its offers are announced on a handwritten board that few people notice. The task was to communicate one weekend offer clearly, both on the street and on WhatsApp.",
     objective:
@@ -145,7 +145,7 @@ export const projects: Project[] = [
       "One serif for titles and one sans-serif for labels, each in two sizes only. A soft blush background with a single rose accent, leaving the photographs to carry the colour.",
     deliverables: ["Feed post templates (4)", "Story templates (3)", "New-arrival announcement", "Caption formulas (3)"],
     outcome:
-      "A template kit and a simple set of rules that a shop owner could apply without design training. It is a concept and has not been tested on a live account.",
+      "A template kit and three rules that a shop owner could apply without design training. It is a concept and has not been tested on a live account.",
   },
   {
     slug: "cafe-launch",
@@ -167,14 +167,14 @@ export const projects: Project[] = [
     concept:
       "A quiet menu and a louder offer. The menu stays calm so it can be read at the counter; the opening combo is the only element allowed to raise its voice.",
     direction:
-      "A quiet menu and a louder promotion. Warm neutral paper, classic serif headings and a green accent kept for the offer.",
+      "Calm and unhurried, like a cafe you would sit in. Warm neutral paper, classic serif headings and a single green that appears only where the offer is.",
     approach:
       "Menu items are grouped into short sections with names and descriptions edited for length. Prices sit in a single aligned column so they can be scanned. The opening combo is designed as one reusable block that appears on the table card, the poster and the Instagram post, with the same wording each time.",
     typography:
       "Classic serif headings with an italic for the menu title, and a sans-serif for descriptions and prices. Warm paper, near-black text and a green accent kept for the offer.",
     deliverables: ["Two-page menu", "Table-top offer card", "Launch poster", "Instagram post and story"],
     outcome:
-      "A menu structure and a launch offer that share one visual language. Item names and prices are placeholders written for the concept.",
+      "A menu structure and a launch offer that share one visual language. Item names and prices are placeholders written for the concept, and it has not been used by a real cafe.",
   },
   {
     slug: "creative-editorial",
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     objective:
       "Practise typographic hierarchy using text alone, and understand what changes when a page layout moves to a screen.",
     audience:
-      "General readers, and anyone reviewing how I handle text.",
+      "General readers, and anyone who wants to see how I handle text.",
     concept:
       "Let the type do the work. With no images to lean on, hierarchy, spacing and pull quotes have to carry the reader through the text.",
     direction:
@@ -203,7 +203,7 @@ export const projects: Project[] = [
       "A single serif family in four sizes (headline, sub-heading, body and quote) on off-white, with one terracotta accent for rules and quotes.",
     deliverables: ["Short essay", "Editorial page layout", "Pull-quote social series", "One-page web version"],
     outcome:
-      "An exercise in typography and structure, and the project where I am practising basic web layout. It is ongoing personal work.",
+      "An exercise in typography and structure, and the project where I practise moving a page layout to the web. It is ongoing personal work.",
   },
 ];
 

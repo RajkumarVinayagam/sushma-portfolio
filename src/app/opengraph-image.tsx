@@ -16,22 +16,22 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#f6f3ed",
-          color: "#22211f",
-          fontFamily: "Georgia, serif",
+          background: "#f4f0e8",
+          color: "#14110f",
+          fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: "#8a543e" }}>
+          <span style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: "#686159" }}>
             Portfolio · {site.location}
           </span>
-          <div style={{ width: 22, height: 22, borderRadius: 999, background: "#a76d55" }} />
+          <div style={{ width: 22, height: 22, borderRadius: 999, background: "#a8472a" }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: 170, lineHeight: 0.9, letterSpacing: -6 }}>SUSHMA</span>
-          <span style={{ marginTop: 28, fontSize: 40, color: "#8a543e", fontStyle: "italic" }}>{site.role}</span>
+          <span style={{ fontSize: 190, lineHeight: 0.9, letterSpacing: -10, fontWeight: 600 }}>Sushma</span>
+          <span style={{ marginTop: 28, fontSize: 40, color: "#8f3a20", fontFamily: "Georgia, serif", fontStyle: "italic" }}>{site.role}</span>
         </div>
-        <span style={{ fontSize: 24, color: "#6b6761", fontFamily: "sans-serif" }}>
+        <span style={{ fontSize: 24, color: "#686159" }}>
           {site.description}
         </span>
       </div>

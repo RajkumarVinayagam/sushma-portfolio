@@ -1,60 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  /* Warm editorial palette */
-  --color-ivory: #f6f3ed;
-  --color-beige: #e9e3d9;
-  --color-sand: #ddd5c8;
-  --color-ink: #22211f;
-  --color-ink-soft: #33312e;
-  --color-clay: #a76d55;
-  /* Darker terracotta for small text on ivory (passes WCAG AA) */
-  --color-clay-deep: #8a543e;
-  --color-clay-soft: #d9b9a8;
-  /* Secondary text. Slightly deeper than #77736D so body copy passes AA on ivory. */
-  --color-stone: #6b6761;
-  --color-line: #d6cfc3;
+  /* Warm editorial palette: cream paper, warm ink, two greys, one terracotta accent */
+  --color-ivory: #f4f0e8; /* page */
+  --color-card: #fffdf9; /* raised surfaces */
+  --color-beige: #e9e3d7; /* panels */
+  --color-sand: #d9d1c3;
+  --color-ink: #14110f;
+  --color-ink-soft: #231f1c;
+  --color-clay: #a8472a; /* the single accent */
+  /* Darker accent for small text on paper (passes WCAG AA) */
+  --color-clay-deep: #8f3a20;
+  /* Lighter accent for text on ink */
+  --color-clay-soft: #e8a585;
+  /* Secondary text on paper (passes AA) */
+  --color-stone: #686159;
+  --color-line: #d9d1c3;
 
   --font-display: var(--font-instrument), "Times New Roman", serif;
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+html,
+body {
+  background: var(--color-ivory);
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-clay);
-  color: #fff;
+  background: var(--color-ink);
+  color: var(--color-ivory);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-clay);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16;
+    @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12;
   }
 
   /* Small uppercase metadata */
   .eyebrow,
   .eyebrow-clay,
   .eyebrow-light {
-    @apply text-[11px] font-medium uppercase leading-relaxed tracking-[0.22em];
+    @apply text-[11px] font-medium uppercase leading-relaxed tracking-[0.18em];
   }
   .eyebrow {
     @apply text-stone;
@@ -63,10 +70,35 @@ body {
     @apply text-clay-deep;
   }
   .eyebrow-light {
-    @apply text-ivory/60;
+    @apply text-ivory/55;
   }
 
-  /* Editorial serif */
+  /* Serif headline. Size is set where it is used. */
+  .headline {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    line-height: 1;
+  }
+
+  /* Section headline scale */
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    line-height: 1;
+    font-size: clamp(2.5rem, 5.8vw, 5.3rem);
+  }
+
+  /* Italic accent, used for one or two words inside a headline */
+  .serif {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  /* Upright serif. Used by the concept artwork. */
   .display {
     font-family: var(--font-display);
     font-weight: 400;
@@ -74,65 +106,79 @@ body {
     line-height: 0.98;
   }
 
-  /* Section headline scale */
-  .h-section {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 0.95;
-    font-size: clamp(2.6rem, 7vw, 6.5rem);
+  /* Large reading text */
+  .lede {
+    @apply text-[clamp(1.3rem,2.1vw,1.8rem)] leading-[1.28] tracking-[-0.025em];
   }
 
+  /* Pill buttons with a trailing icon disc */
   .btn-dark,
   .btn-line,
   .btn-ivory,
   .btn-line-light {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-500;
+    @apply inline-flex h-12 items-center justify-center gap-3 rounded-full pl-6 pr-2 text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.97];
   }
   .btn-dark {
-    @apply bg-ink text-ivory hover:bg-clay-deep;
+    @apply bg-ink text-ivory hover:bg-ink-soft;
   }
   .btn-line {
-    @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-ivory;
+    @apply border border-ink/15 bg-card text-ink hover:border-ink/45;
   }
   .btn-ivory {
-    @apply bg-ivory text-ink hover:bg-clay-soft;
+    @apply bg-ivory text-ink hover:bg-white;
   }
   .btn-line-light {
-    @apply border border-ivory/35 text-ivory hover:bg-ivory hover:text-ink;
+    @apply border border-ivory/25 text-ivory hover:border-ivory/60;
+  }
+  .btn-dot {
+    @apply grid h-8 w-8 shrink-0 place-items-center rounded-full transition-transform duration-300;
+  }
+
+  /* Small outlined labels */
+  .chip,
+  .chip-light {
+    @apply inline-flex min-h-8 items-center rounded-full border px-3.5 py-1 text-[13px] leading-tight;
+  }
+  .chip {
+    @apply border-ink/12 text-ink/80;
+  }
+  .chip-light {
+    @apply border-ivory/18 text-ivory/80;
   }
 
   .link-underline {
-    @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100;
-  }
-  /* Underline that is visible by default and redraws on hover */
-  .link-line {
-    @apply relative inline-block after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-50;
+    @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100;
   }
 
-  /* Paper sheet shadow used by the CSS mockups */
+  /* Paper sheet shadow used by the concept artwork */
   .sheet {
     box-shadow:
-      0 0 0 1px rgba(34, 33, 31, 0.05),
-      0 14px 30px -18px rgba(34, 33, 31, 0.4);
+      0 0 0 1px rgba(20, 17, 15, 0.05),
+      0 14px 30px -18px rgba(20, 17, 15, 0.4);
   }
 }
 
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
+.btn-dark .btn-dot,
+.btn-line-light .btn-dot {
+  background: var(--color-ivory);
+  color: var(--color-ink);
 }
-.spin-slow {
-  animation: spin-slow 28s linear infinite;
+.btn-line .btn-dot,
+.btn-ivory .btn-dot {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+/* Only the diagonal arrow turns on hover */
+:is(.btn-dark, .btn-line, .btn-ivory, .btn-line-light):hover .btn-dot.turn {
+  transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .spin-slow {
-    animation: none;
+  :is(.btn-dark, .btn-line, .btn-ivory, .btn-line-light):hover .btn-dot.turn {
+    transform: none;
   }
 }
 
